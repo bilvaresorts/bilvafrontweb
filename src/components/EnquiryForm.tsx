@@ -233,21 +233,32 @@ export function EnquiryForm({
         </Field>
 
         <Field id={id("phone")} label="Mobile or WhatsApp number" error={errors.phone}>
-          <input
-            id={id("phone")}
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            required
-            maxLength={17}
-            placeholder="10-digit mobile number"
-            value={values.phone}
-            onChange={(event) => set("phone", event.target.value)}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={describe("phone")}
-            className={inputClass}
-          />
+          {/* India's +91 is fixed, as on the popup form; the visitor types the ten digits. */}
+          <div className="group flex">
+            <span
+              aria-hidden
+              className={`shrink-0 border-b py-2.5 pr-2.5 text-[15px] text-ink transition-colors group-focus-within:border-ink ${
+                errors.phone ? "border-danger" : "border-rule"
+              }`}
+            >
+              +91
+            </span>
+            <input
+              id={id("phone")}
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              required
+              maxLength={17}
+              placeholder="98765 43210"
+              value={values.phone}
+              onChange={(event) => set("phone", event.target.value)}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={describe("phone")}
+              className={`${inputClass} min-w-0`}
+            />
+          </div>
         </Field>
 
         <Field id={id("email")} label="Email address" optional error={errors.email}>
