@@ -5,37 +5,56 @@
  * should receive the leads (Extensions > Apps Script), then deploy it as a
  * web app. The steps are in GOOGLE-SHEETS-SETUP.md.
  *
- * Every form on the website sends one lead here. Each lead becomes one row,
- * with one column for each detail. A form fills only the columns it asks:
- * the popup form fills name, phone and email; the long forms also fill
- * interest, budget, dates and guests.
+ * Every form on the website sends one lead here. Each lead becomes one row in
+ * one of three tabs, chosen by what the visitor is asking about:
+ *
+ *   Villa Sales Leads    buying a villa, investment, rental income, site visits,
+ *                        general enquiries and every popup button
+ *   Hotel Enquiries      the hotel
+ *   Villa Stay Bookings  staying in a villa as a guest
+ *
+ * Each tab has only the columns its leads use.
  */
 
-/** The tab the leads are written to. It is created the first time a lead arrives. */
-var SHEET_NAME = "Leads";
 var TIME_ZONE = "Asia/Kolkata";
 
+/** Every column a tab can have: the field the website sends and the longest value kept. */
+var FIELDS = {
+  "Date & time (IST)": { field: "_time" },
+  Name: { field: "name", longest: 80 },
+  Phone: { field: "phone", longest: 10 },
+  Email: { field: "email", longest: 120 },
+  Source: { field: "source", longest: 80 },
+  Interest: { field: "interest", longest: 80 },
+  Budget: { field: "budget", longest: 80 },
+  "Site visit date": { field: "visitDate", longest: 40 },
+  "Check-in": { field: "checkIn", longest: 40 },
+  "Check-out": { field: "checkOut", longest: 40 },
+  Guests: { field: "guests", longest: 10 },
+  "When to stay": { field: "stayPeriod", longest: 80 },
+  Message: { field: "message", longest: 1500 },
+  "Page URL": { field: "pageUrl", longest: 300 },
+};
+
 /**
- * The columns, in order: the heading in the sheet, the field the website sends,
- * and the longest value kept. To rename a column, change its heading here and
- * in the sheet together.
+ * The three tabs and their columns, in order. A tab is created, with its
+ * heading row, the first time a lead for it arrives. To rename a tab or a
+ * column, change it here and in the sheet together.
  */
-var COLUMNS = [
-  { heading: "Date & time (IST)", field: "_time" },
-  { heading: "Name", field: "name", longest: 80 },
-  { heading: "Phone", field: "phone", longest: 10 },
-  { heading: "Email", field: "email", longest: 120 },
-  { heading: "Source", field: "source", longest: 80 },
-  { heading: "Interest", field: "interest", longest: 80 },
-  { heading: "Budget", field: "budget", longest: 80 },
-  { heading: "Site visit date", field: "visitDate", longest: 40 },
-  { heading: "Check-in", field: "checkIn", longest: 40 },
-  { heading: "Check-out", field: "checkOut", longest: 40 },
-  { heading: "Guests", field: "guests", longest: 10 },
-  { heading: "When to stay", field: "stayPeriod", longest: 80 },
-  { heading: "Message", field: "message", longest: 1500 },
-  { heading: "Page URL", field: "pageUrl", longest: 300 },
-];
+var TABS = {
+  sales: {
+    name: "Villa Sales Leads",
+    columns: ["Date & time (IST)", "Name", "Phone", "Email", "Source", "Interest", "Budget", "Site visit date", "Message", "Page URL"],
+  },
+  hotel: {
+    name: "Hotel Enquiries",
+    columns: ["Date & time (IST)", "Name", "Phone", "Email", "Source", "When to stay", "Guests", "Message", "Page URL"],
+  },
+  stay: {
+    name: "Villa Stay Bookings",
+    columns: ["Date & time (IST)", "Name", "Phone", "Email", "Source", "Check-in", "Check-out", "Guests", "Message", "Page URL"],
+  },
+};
 
 /** The website calls this for every form that is sent. */
 function doPost(e) {
@@ -52,13 +71,15 @@ function doPost(e) {
     if (data.name.length < 2) return reply_({ status: "error", message: "A name is required." });
     if (!/^[6-9]\d{9}$/.test(data.phone)) return reply_({ status: "error", message: "A 10-digit Indian mobile number is required." });
 
-    var sheet = leadsSheet_();
-    var positions = columnPositions_(sheet);
+    var tab = tabFor_(data);
+    data.message = withLeftovers_(data, tab);
+    var sheet = tabSheet_(tab);
+    var positions = columnPositions_(sheet, tab);
     var row = [];
     for (var i = 0; i < positions.width; i++) row.push("");
-    COLUMNS.forEach(function (column) {
-      var value = column.field === "_time" ? new Date() : text_(data[column.field], column.longest);
-      row[positions[column.heading]] = value;
+    tab.columns.forEach(function (heading) {
+      var column = FIELDS[heading];
+      row[positions[heading]] = column.field === "_time" ? new Date() : text_(data[column.field], column.longest);
     });
     sheet.appendRow(row);
 
@@ -82,41 +103,70 @@ function doGet() {
 
 /**
  * Run this once from the editor (choose "testRow" in the toolbar, then Run).
- * Google asks for permission the first time. It then adds one test row, which
- * you can delete from the sheet.
+ * Google asks for permission the first time. It then makes the three tabs and
+ * adds one test row to each, which you can delete.
  */
 function testRow() {
-  var result = doPost({
-    postData: {
-      contents: JSON.stringify({
-        name: "Test Lead",
-        phone: "9876543210",
-        email: "test@example.com",
-        source: "Apps Script test",
-        interest: "Villa purchase",
-        budget: "One villa, around ₹1.5 Cr",
-        message: "This row was added by the testRow function. It can be deleted.",
-        pageUrl: "https://example.com/",
-      }),
-    },
+  var leads = [
+    { interest: "Villa purchase", budget: "One villa, around ₹1.5 Cr" },
+    { interest: "Hotel", stayPeriod: "March 2027", guests: "2" },
+    { interest: "Villa stay", checkIn: "2027-01-10", checkOut: "2027-01-12", guests: "4" },
+  ];
+  leads.forEach(function (lead) {
+    lead.name = "Test Lead";
+    lead.phone = "9876543210";
+    lead.email = "test@example.com";
+    lead.source = "Apps Script test";
+    lead.message = "This row was added by the testRow function. It can be deleted.";
+    lead.pageUrl = "https://example.com/";
+    Logger.log(doPost({ postData: { contents: JSON.stringify(lead) } }).getContent());
   });
-  Logger.log(result.getContent());
 }
 
 /* ------------------------------------------------------------------ */
 
-/** The Leads tab. Made, with its heading row, the first time it is needed. */
-function leadsSheet_() {
+/**
+ * Which tab a lead belongs in. What the visitor chose under "I am enquiring
+ * about" decides first. Popups send no choice, so the form they came from
+ * decides. Everything else is a villa sales lead.
+ */
+function tabFor_(data) {
+  var interest = String(data.interest || "").trim().toLowerCase();
+  if (interest === "hotel") return TABS.hotel;
+  if (interest === "villa stay") return TABS.stay;
+  if (interest) return TABS.sales;
+  if (data.source === "Hotel Interest Form") return TABS.hotel;
+  if (data.source === "Villa Stay Booking Request") return TABS.stay;
+  return TABS.sales;
+}
+
+/**
+ * A detail that has no column in the lead's tab, such as check-in dates sent
+ * with a villa purchase enquiry, is added to the end of the message so nothing
+ * is lost. Interest is left out: the tab already says it.
+ */
+function withLeftovers_(data, tab) {
+  var parts = [];
+  Object.keys(FIELDS).forEach(function (heading) {
+    if (heading === "Interest" || tab.columns.indexOf(heading) !== -1) return;
+    var value = String(data[FIELDS[heading].field] || "").trim();
+    if (value) parts.push(heading + ": " + value);
+  });
+  var message = String(data.message || "").trim();
+  if (!parts.length) return message;
+  return (message ? message + " | " : "") + parts.join(" | ");
+}
+
+/** A tab. Made, with its heading row, the first time it is needed. */
+function tabSheet_(tab) {
   var book = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = book.getSheetByName(SHEET_NAME);
+  var sheet = book.getSheetByName(tab.name);
   if (sheet) return sheet;
 
   // So the first column shows Indian time whoever opens the sheet.
   book.setSpreadsheetTimeZone(TIME_ZONE);
-  sheet = book.insertSheet(SHEET_NAME);
-  var headings = COLUMNS.map(function (column) {
-    return column.heading;
-  });
+  sheet = book.insertSheet(tab.name);
+  var headings = tab.columns;
   sheet.getRange(1, 1, 1, headings.length).setValues([headings]).setFontWeight("bold");
   sheet.setFrozenRows(1);
   sheet.getRange("A:A").setNumberFormat("dd mmm yyyy, hh:mm:ss");
@@ -124,18 +174,17 @@ function leadsSheet_() {
   sheet.getRange(1, 2, sheet.getMaxRows(), headings.length - 1).setNumberFormat("@");
   sheet.setColumnWidths(2, headings.length - 1, 150);
   sheet.setColumnWidth(1, 170);
-  sheet.setColumnWidth(positionOf_("Message") + 1, 360);
-  sheet.setColumnWidth(positionOf_("Page URL") + 1, 260);
+  sheet.setColumnWidth(headings.indexOf("Message") + 1, 360);
+  sheet.setColumnWidth(headings.indexOf("Page URL") + 1, 260);
   return sheet;
 }
 
 /**
- * Where each heading sits in the sheet. Columns are found by their heading, so
- * a column moved by hand still gets the right value. A heading that is missing,
- * for example in a sheet made by an older version of this script, is added at
- * the end of the heading row.
+ * Where each heading sits in the tab. Columns are found by their heading, so a
+ * column moved by hand still gets the right value. A heading that is missing is
+ * added at the end of the heading row.
  */
-function columnPositions_(sheet) {
+function columnPositions_(sheet, tab) {
   var width = Math.max(sheet.getLastColumn(), 1);
   var headings = sheet.getRange(1, 1, 1, width).getValues()[0].map(function (value) {
     return String(value).trim();
@@ -144,22 +193,17 @@ function columnPositions_(sheet) {
   headings.forEach(function (heading, index) {
     if (heading && positions[heading] === undefined) positions[heading] = index;
   });
-  COLUMNS.forEach(function (column) {
-    if (positions[column.heading] !== undefined) return;
+  tab.columns.forEach(function (heading) {
+    if (positions[heading] !== undefined) return;
     var at = headings.length;
     while (at > 0 && !headings[at - 1]) at--;
-    headings[at] = column.heading;
-    positions[column.heading] = at;
-    sheet.getRange(1, at + 1).setValue(column.heading).setFontWeight("bold");
-    if (column.field !== "_time") sheet.getRange(1, at + 1, sheet.getMaxRows(), 1).setNumberFormat("@");
+    headings[at] = heading;
+    positions[heading] = at;
+    sheet.getRange(1, at + 1).setValue(heading).setFontWeight("bold");
+    if (FIELDS[heading].field !== "_time") sheet.getRange(1, at + 1, sheet.getMaxRows(), 1).setNumberFormat("@");
   });
   positions.width = headings.length;
   return positions;
-}
-
-function positionOf_(heading) {
-  for (var i = 0; i < COLUMNS.length; i++) if (COLUMNS[i].heading === heading) return i;
-  return -1;
 }
 
 /**

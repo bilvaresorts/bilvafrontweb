@@ -11,8 +11,9 @@ office account. Whoever can open the sheet can see every lead.
 1. Go to https://sheets.google.com and create a blank spreadsheet.
 2. Name it, for example **Bilva Resorts Website Leads**.
 
-You do not need to add any headings. The script makes a tab called **Leads** with
-the headings the first time a lead arrives.
+You do not need to add any headings. The script makes three tabs, **Villa Sales
+Leads**, **Hotel Enquiries** and **Villa Stay Bookings**, with their headings (see
+"What lands in the sheet").
 
 ## 2. Add the script
 
@@ -27,8 +28,8 @@ the headings the first time a lead arrives.
 2. Google asks for permission. Click **Review permissions** and choose your account.
 3. You will see "Google hasn't verified this app". This is normal for a script you
    wrote yourself. Click **Advanced**, then **Go to Bilva Leads (unsafe)**, then **Allow**.
-4. Go back to the sheet. There is now a **Leads** tab with one row named "Test Lead".
-   Delete that row.
+4. Go back to the sheet. There are now three tabs, each with one row named "Test Lead".
+   Delete those rows.
 
 ## 4. Publish it as a web app
 
@@ -87,33 +88,56 @@ real sheet. Use a name such as "Test" and delete those rows afterwards.
 
 1. Open the website and wait a few seconds. The form opens by itself.
 2. Enter a name and a 10-digit mobile number and send it.
-3. You should see "Thank you" on the site and a new row in the **Leads** tab.
+3. You should see "Thank you" on the site and a new row in the **Villa Sales Leads** tab.
 
 ## What lands in the sheet
 
-Every lead fills the first five columns. The popup form asks only name, phone and
-email, so its rows leave the detail columns empty; the long forms fill the ones
-they ask.
+The leads are split into three tabs. Each tab is made, with its headings, the first
+time a lead for it arrives.
 
-| Column | What it holds | Filled by |
+| Tab | What goes in it |
+| --- | --- |
+| **Villa Sales Leads** | Buying a villa, investment, rental income, site visits, general enquiries, and every popup button |
+| **Hotel Enquiries** | Anyone asking about the hotel: the Hotel page form, or "Hotel" chosen on any full form |
+| **Villa Stay Bookings** | Anyone asking to stay in a villa: the Booking page form, or "Villa stay" chosen on any full form |
+
+What the visitor picks under "I am enquiring about" decides the tab. Popups have no
+such choice, so they go to Villa Sales Leads.
+
+The columns of each tab:
+
+| Villa Sales Leads | Hotel Enquiries | Villa Stay Bookings |
 | --- | --- | --- |
-| Date & time (IST) | When the lead arrived, in Indian time | Every lead |
-| Name | As typed | Every lead |
-| Phone | Ten digits, without +91 | Every lead |
-| Email | If given | Every lead |
-| Source | Which form or button the lead came from (see below) | Every lead |
-| Interest | "I am enquiring about": villa purchase, villa stay, hotel, site visit… | Long forms |
-| Budget | The budget chosen, if any | Long forms, for a villa purchase or investment |
-| Site visit date | The preferred visit date | Long forms, for a site visit |
-| Check-in | Check-in date | Booking page form |
-| Check-out | Check-out date | Booking page form |
-| Guests | Number of guests | Booking and Hotel page forms |
-| When to stay | "When would you like to stay?" | Hotel page form |
-| Message | What the visitor typed. For popup buttons, what they asked for, such as "Please send me the price list" | Most leads |
-| Page URL | The page they were on | Every lead |
+| Date & time (IST) | Date & time (IST) | Date & time (IST) |
+| Name | Name | Name |
+| Phone | Phone | Phone |
+| Email | Email | Email |
+| Source | Source | Source |
+| Interest | When to stay | Check-in |
+| Budget | Guests | Check-out |
+| Site visit date | Message | Guests |
+| Message | Page URL | Message |
+| Page URL | | Page URL |
+
+- **Date & time (IST):** when the lead arrived, in Indian time.
+- **Phone:** ten digits, without +91.
+- **Source:** which form or button the lead came from (see below).
+- **Interest:** what they chose under "I am enquiring about": villa purchase,
+  investment, rental income, site visit or general enquiry. Empty for popups.
+- **Message:** what the visitor typed. For popup buttons, what they asked for, such as
+  "Please send me the price list". If a form sends a detail that has no column in its
+  tab, for example a stay date sent with a villa purchase enquiry, it is added to the
+  end of the message, so nothing is lost.
+- **Page URL:** the page they were on.
+
+The popup form asks only name, phone and email, so its rows leave the detail columns
+empty.
 
 The consent tick on the long forms is not a column: those forms cannot be sent
 without it, so every row from them was ticked.
+
+The **Leads** tab made by earlier versions of the script is no longer used. Move any
+real leads out of it, then delete it.
 
 The **Source** column tells you what the visitor clicked:
 
@@ -152,10 +176,10 @@ until you publish the new one:
 The URL stays the same. Do not use "New deployment" for this: it creates a second
 URL, and the website would still be sending to the first.
 
-The script finds each column by its heading. If a heading is missing, for example in
-a Leads tab made by an older version of the script, it adds it at the end of the
-heading row. To have the columns in the order above instead, delete or rename the old
-Leads tab before the next lead arrives; the script makes a new one.
+The script finds each column by its heading, so a column moved by hand still gets the
+right value. If a heading is missing from a tab, it adds it at the end of the heading
+row. To get a tab back in the order above, rename or delete it; the script makes a new
+one with the next lead.
 
 ## If leads do not arrive
 

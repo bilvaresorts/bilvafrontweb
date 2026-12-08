@@ -137,10 +137,11 @@ Each of these turns on by filling in a value, with no code change:
 ## Leads and Google Sheets
 
 Every form sends its details through `submitLeadToGoogleSheets` in `src/lib/leads.ts`
-to a Google Apps Script web app, which adds one row to a Google Sheet: date, name,
-phone, email, source, then one column each for the long forms' answers (interest,
-budget, site visit date, check-in, check-out, guests, when to stay), then message and
-page address. The script is
+to a Google Apps Script web app, which adds one row to one of three tabs in a Google
+Sheet: **Villa Sales Leads** (villa purchase, investment, site visits and every popup),
+**Hotel Enquiries** and **Villa Stay Bookings**. The visitor's "I am enquiring about"
+choice decides the tab; without one, the form does. Each tab has only the columns its
+leads use. The script is
 `google-apps-script/Code.gs`. The steps to connect a sheet are in
 `GOOGLE-SHEETS-SETUP.md`.
 
