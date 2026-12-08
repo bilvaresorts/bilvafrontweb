@@ -3,7 +3,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { calculatorDisclaimer, price, rentalIllustration } from "@/lib/content";
 import { formatInr, roundTo } from "@/lib/format";
-import { goToEnquiry } from "./PrefillButton";
+import { useLead } from "./leads/LeadProvider";
 import { buttonClass, cn } from "./ui";
 
 /* ------------------------------------------------------------------ */
@@ -307,6 +307,7 @@ const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
 /* ------------------------------------------------------------------ */
 
 export function Calculator() {
+  const { openLead } = useLead();
   const [inputs, setInputs] = useState<Inputs>(DEFAULTS);
   const [occupancy, setOccupancy] = useState<Record<ScenarioId, number>>(DEFAULT_OCCUPANCY);
   const [scenario, setScenario] = useState<ScenarioId>("moderate");
@@ -327,20 +328,27 @@ export function Calculator() {
     setScenario("moderate");
   }
 
+  /** Opens the popup form. The figures on screen travel with the lead, in its message. */
   function sendEstimate() {
-    const context: Record<string, string> = {
-      scenario: scenarioLabel,
-      nightlyRate: formatInr(inputs.rate),
-      occupancy: `${occupancy[scenario]}%`,
-      ownerDays: String(inputs.ownerDays),
-      monthlyGross: formatInr(roundTo(result.monthlyGross, 100)),
-      annualGross: formatInr(roundTo(result.annualGross, 1000)),
-    };
-    if (result.annualNet !== null) context.annualNet = formatInr(roundTo(result.annualNet, 1000));
-    goToEnquiry({
-      type: "investment",
-      message: "Please send me this estimate with the current price list.",
-      context,
+    const monthlyGross = formatInr(roundTo(result.monthlyGross, 100));
+    const figures = [
+      `Scenario: ${scenarioLabel}`,
+      `Nightly rate: ${formatInr(inputs.rate)}`,
+      `Occupancy: ${occupancy[scenario]}%`,
+      `Owner days: ${inputs.ownerDays}`,
+      `Monthly gross: ${monthlyGross}`,
+      `Annual gross: ${formatInr(roundTo(result.annualGross, 1000))}`,
+    ];
+    if (result.annualNet !== null) figures.push(`Annual net: ${formatInr(roundTo(result.annualNet, 1000))}`);
+    openLead({
+      source: "ROI Calculator Estimate",
+      eyebrow: "Your estimate",
+      title: "Get this estimate with the price list",
+      subtitle: "We will send your figures with the current cost sheet, so you can check them against real numbers.",
+      submitLabel: "Send me this estimate",
+      note: `Please send me this estimate with the current price list. ${figures.join(" | ")}`,
+      noteLabel: `Your estimate: ${monthlyGross} a month gross, ${scenarioLabel.toLowerCase()} scenario`,
+      promise: "We will send your estimate with the current price list.",
     });
   }
 
@@ -572,7 +580,7 @@ export function Calculator() {
             ))}
           </dl>
 
-          <button type="button" className={buttonClass("solid-light", "mt-8 w-full")} onClick={sendEstimate}>
+          <button type="button" aria-haspopup="dialog" className={buttonClass("solid-light", "mt-8 w-full")} onClick={sendEstimate}>
             Send me this estimate
           </button>
         </div>

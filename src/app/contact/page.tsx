@@ -25,7 +25,7 @@ export default function ContactPage() {
         compact
         summary="One form for villas, stays, the hotel and site visits."
       />
-      {/* Buttons across the site open this form with /contact#enquire. */}
+      {/* The long form. Like every form on the site, it sends its lead to the Google Sheet. */}
       <Section tone="paper" id="enquire">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
@@ -60,7 +60,7 @@ export default function ContactPage() {
               />
             </div>
             <Reveal from="right" delay={0.1} className="bg-white p-6 md:p-10">
-              <EnquiryForm variant="full" defaultType="villa" source="contact page" acceptPrefill />
+              <EnquiryForm variant="full" defaultType="villa" source="Contact Page Form" />
             </Reveal>
           </div>
         </Container>

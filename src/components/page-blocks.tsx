@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
 import { ILLUSTRATIVE } from "@/lib/images";
+import type { LeadRequest } from "@/lib/lead-presets";
 import { pad } from "./blocks";
+import { LeadButton } from "./leads/LeadButton";
+import { PhotoPreview } from "./leads/LockedPreview";
 import { IMPRESSION, Photo } from "./Photo";
 import { Placeholder } from "./Placeholder";
 import { Reveal, Stagger, StaggerItem } from "./Reveal";
-import { cn } from "./ui";
+import { LockIcon, cn } from "./ui";
 
 /** Image on one side, words on the other. */
 export function Split({
@@ -70,36 +73,39 @@ export function TileGrid({
 }
 
 /**
- * Where a drawing will go, with a line on what it will show. Until the drawing
- * is supplied, `image` fills the space with a reference photograph marked as
+ * A drawing that Bilva Resorts sends on request, with the button that asks for
+ * it. The picture behind is a reference photograph, blurred and marked as
  * illustrative. It is a photograph on purpose: another developer's plan is
- * never shown as Bilva's.
+ * never shown as Bilva's, and nothing here suggests the drawing is in the page.
  */
 export function PlanSlot({
   label,
   text,
   image,
+  cta,
+  lead,
 }: {
   label: string;
   text: string;
-  image?: { src: string; alt: string };
+  image: { src: string; alt: string };
+  cta: string;
+  /** The heading and source label of the popup form this button opens. */
+  lead: LeadRequest;
 }) {
   return (
-    <Reveal className="group">
-      {image ? (
-        <Photo
-          src={image.src}
-          alt={image.alt}
-          sizes="(max-width: 1024px) 100vw, 55vw"
-          className="aspect-[4/3] w-full"
-          tag={`${label}: to follow`}
-          note={ILLUSTRATIVE}
-          reveal={false}
-        />
-      ) : (
-        <Placeholder label={label} className="aspect-[4/3] w-full" />
-      )}
-      <p className="mt-4 max-w-md text-sm leading-6 text-graphite">{text}</p>
+    <Reveal>
+      <div className="relative aspect-[5/4] w-full overflow-hidden bg-ink md:aspect-[4/3]">
+        <PhotoPreview src={image.src} note={ILLUSTRATIVE} sizes="(max-width: 768px) 100vw, 50vw">
+          <span className="hidden h-12 w-12 items-center justify-center rounded-full border border-paper/45 sm:flex">
+            <LockIcon className="h-4 w-4" />
+          </span>
+          <h3 className="text-xl font-bold uppercase leading-none tracking-display md:text-2xl">{label}</h3>
+          <p className="max-w-xs text-sm leading-6 text-paper/85">{text}</p>
+          <LeadButton lead={lead} variant="solid-light">
+            {cta}
+          </LeadButton>
+        </PhotoPreview>
+      </div>
     </Reveal>
   );
 }

@@ -106,7 +106,7 @@ export default function HotelPage() {
         points={["No booking or payment is taken now", "We contact you when reservations open", "Tell us when you hope to travel"]}
         defaultType="hotel"
         image={{ src: ref.bandNightCourtyard.src }}
-        source="hotel page"
+        source="Hotel Interest Form"
         submitLabel="Register interest"
         extras={[
           { name: "travelPeriod", label: "When would you like to stay?", placeholder: "Month and year" },

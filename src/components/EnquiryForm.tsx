@@ -9,14 +9,14 @@ import {
   type EnquiryTypeId,
   type FieldErrors,
 } from "@/lib/enquiry";
-import { PREFILL_EVENT, takePrefill, type Prefill } from "@/lib/prefill";
+import { formatPhone, submitLeadToGoogleSheets } from "@/lib/leads";
 import { Select } from "./Select";
-import { buttonClass, cn } from "./ui";
+import { Spinner, buttonClass, cn } from "./ui";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 export type ExtraField = {
-  /** Key the answer is stored under with the enquiry. */
+  /** A short key for the answer, unique within the form. */
   name: string;
   label: string;
   type?: "text" | "number" | "date";
@@ -36,7 +36,7 @@ type Values = {
 };
 
 const inputClass =
-  "block w-full border-0 border-b border-rule bg-transparent px-0 py-2.5 text-[15px] text-ink placeholder:text-stone/70 transition-colors focus:border-ink focus:outline-none aria-[invalid=true]:border-danger";
+  "block w-full border-0 border-b border-rule bg-transparent px-0 py-2.5 text-[15px] text-ink placeholder:text-stone/70 transition-colors focus:border-ink focus:outline-none aria-[invalid=true]:border-danger disabled:text-stone";
 
 function Field({
   id,
@@ -69,25 +69,28 @@ function Field({
   );
 }
 
+/**
+ * The long enquiry form at the foot of a page and on the Contact page. It sends
+ * its lead to the Google Sheet through the same function as the popup form.
+ */
 export function EnquiryForm({
   variant = "full",
   defaultType = "villa",
   source,
   submitLabel = "Send enquiry",
-  acceptPrefill = false,
   extras = [],
 }: {
   variant?: "full" | "compact";
   defaultType?: EnquiryTypeId;
+  /** Written to the Source column of the Google Sheet, such as "Contact Page Form". */
   source: string;
   submitLabel?: string;
-  /** The form listens for values handed over by other parts of the page. */
-  acceptPrefill?: boolean;
   /** Extra optional questions for one page, such as travel dates on the hotel form. */
   extras?: ExtraField[];
 }) {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
+  const doneRef = useRef<HTMLDivElement>(null);
   const initial: Values = {
     name: "",
     phone: "",
@@ -100,33 +103,16 @@ export function EnquiryForm({
     hp_field: "",
   };
   const [values, setValues] = useState<Values>(initial);
-  const [context, setContext] = useState<Record<string, string>>({});
   const [extraValues, setExtraValues] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState("");
+  /** Who the confirmation thanks, and whether the lead reached the sheet. */
+  const [sent, setSent] = useState({ name: "", phone: "", saved: true });
 
   useEffect(() => {
-    if (!acceptPrefill) return;
-    const apply = (prefill: Prefill) => {
-      setStatus("idle");
-      setValues((current) => ({
-        ...current,
-        name: prefill.name || current.name,
-        type: prefill.type ?? current.type,
-        message: prefill.message ?? current.message,
-      }));
-      setContext(prefill.context ?? {});
-    };
-    const stored = takePrefill();
-    if (stored) apply(stored);
-    const onPrefill = (event: Event) => {
-      takePrefill();
-      apply((event as CustomEvent<Prefill>).detail);
-    };
-    window.addEventListener(PREFILL_EVENT, onPrefill);
-    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
-  }, [acceptPrefill]);
+    if (status === "success") doneRef.current?.focus({ preventScroll: true });
+  }, [status]);
 
   function set<K extends keyof Values>(key: K, value: Values[K]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -137,23 +123,15 @@ export function EnquiryForm({
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "submitting") return;
     const showBudget = variant === "full" && (values.type === "villa" || values.type === "investment");
     const showDate = variant === "full" && values.type === "site-visit";
-    const answered = Object.fromEntries(
-      Object.entries(extraValues)
-        .map(([key, value]) => [key, value.trim()])
-        .filter(([, value]) => value),
-    );
-    const allContext = { ...context, ...answered };
-    const payload = {
+
+    const parsed = enquirySchema.safeParse({
       ...values,
       budget: showBudget ? values.budget : "",
       preferredDate: showDate ? values.preferredDate : "",
-      source,
-      context: Object.keys(allContext).length ? allContext : undefined,
-    };
-
-    const parsed = enquirySchema.safeParse(payload);
+    });
     if (!parsed.success) {
       const fieldErrors = toFieldErrors(parsed.error);
       setErrors(fieldErrors);
@@ -163,45 +141,59 @@ export function EnquiryForm({
       return;
     }
 
+    // The sheet has one Message column. Everything chosen on the form goes into it, each part labelled.
+    const data = parsed.data;
+    const parts = [`Interest: ${enquiryTypes.find((type) => type.id === data.type)?.label ?? data.type}`];
+    if (data.budget) parts.push(`Budget: ${data.budget}`);
+    if (data.preferredDate) parts.push(`Preferred visit date: ${data.preferredDate}`);
+    for (const extra of extras) {
+      const answer = (extraValues[extra.name] ?? "").trim();
+      if (answer) parts.push(`${extra.label}: ${answer}`);
+    }
+    if (data.message) parts.push(`Message: ${data.message}`);
+
     setErrors({});
     setServerMessage("");
     setStatus("submitting");
-    try {
-      const response = await fetch("/api/enquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
-      const data = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        message?: string;
-        fieldErrors?: FieldErrors;
-      } | null;
-      if (response.ok && data?.ok) {
-        setStatus("success");
-        setValues({ ...initial, type: values.type });
-        setContext({});
-        setExtraValues({});
-        return;
-      }
-      if (data?.fieldErrors) setErrors(data.fieldErrors);
-      setServerMessage(data?.message ?? "We could not send your enquiry. Please try again.");
-      setStatus("error");
-    } catch {
-      setServerMessage("We could not send your enquiry. Please check your connection and try again.");
-      setStatus("error");
+    const result = await submitLeadToGoogleSheets(
+      { name: data.name, phone: data.phone, email: data.email, source, message: parts.join(" | ") },
+      { trap: values.hp_field },
+    );
+    if (result.ok) {
+      setSent({ name: data.name.split(/\s+/)[0] ?? "", phone: formatPhone(data.phone), saved: result.saved });
+      setStatus("success");
+      setValues({ ...initial, type: values.type });
+      setExtraValues({});
+      return;
     }
+    if (result.errors) setErrors(result.errors);
+    setServerMessage(result.message);
+    setStatus("error");
   }
 
   if (status === "success") {
     return (
-      <div role="status" className="py-6">
-        <p className="text-[11px] uppercase tracking-eyebrow text-stone">Enquiry sent</p>
-        <p className="mt-3 text-2xl font-bold uppercase tracking-display">Thank you.</p>
-        <p className="mt-3 max-w-md text-sm leading-6 text-graphite">
-          We have received your enquiry and will contact you on the number you gave us.
+      <div ref={doneRef} role="status" tabIndex={-1} style={{ outline: "none" }} className="bg-ink px-6 py-9 text-paper md:px-9 md:py-11">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper text-ink">
+          <svg aria-hidden width="20" height="15" viewBox="0 0 22 17">
+            <path d="M2 8.5l6 6L20 2.5" fill="none" stroke="currentColor" strokeWidth="2.4" />
+          </svg>
+        </span>
+        <p className="mt-6 text-[10px] font-semibold uppercase tracking-eyebrow text-paper/60">Enquiry sent</p>
+        <p className="mt-3 text-[2rem] font-bold uppercase leading-none tracking-display">
+          Thank you{sent.name ? `, ${sent.name}` : ""}.
         </p>
-        <button type="button" className={buttonClass("outline-dark", "mt-6")} onClick={() => setStatus("idle")}>
+        <p className="mt-4 max-w-md text-base leading-7 text-paper/85">
+          We have received your enquiry. Our team will contact you on{" "}
+          <strong className="whitespace-nowrap font-semibold text-paper">+91 {sent.phone}</strong>.
+        </p>
+        {!sent.saved && process.env.NODE_ENV !== "production" ? (
+          <p className="mt-5 max-w-md border border-paper/30 px-4 py-3 text-xs leading-5 text-paper/80">
+            Test mode: no Google Sheet is connected yet, so this enquiry was not saved. Follow
+            GOOGLE-SHEETS-SETUP.md to connect one.
+          </p>
+        ) : null}
+        <button type="button" className={buttonClass("outline-light", "mt-7")} onClick={() => setStatus("idle")}>
           Send another enquiry
         </button>
       </div>
@@ -211,174 +203,187 @@ export function EnquiryForm({
   const full = variant === "full";
   const showBudget = full && (values.type === "villa" || values.type === "investment");
   const showDate = full && values.type === "site-visit";
+  const submitting = status === "submitting";
   const id = (name: string) => `${uid}-${name}`;
   const describe = (name: keyof FieldErrors) => (errors[name] ? `${id(name)}-error` : undefined);
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-x-6 gap-y-6 sm:grid-cols-2">
-      <Field id={id("name")} label="Full name" error={errors.name} className="sm:col-span-2">
-        <input
-          id={id("name")}
-          name="name"
-          type="text"
-          autoComplete="name"
-          required
-          value={values.name}
-          onChange={(event) => set("name", event.target.value)}
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={describe("name")}
-          className={inputClass}
-        />
-      </Field>
-
-      <Field id={id("phone")} label="Phone or WhatsApp number" error={errors.phone}>
-        <input
-          id={id("phone")}
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          required
-          placeholder="+91"
-          value={values.phone}
-          onChange={(event) => set("phone", event.target.value)}
-          aria-invalid={Boolean(errors.phone)}
-          aria-describedby={describe("phone")}
-          className={inputClass}
-        />
-      </Field>
-
-      <Field id={id("email")} label="Email address" optional error={errors.email}>
-        <input
-          id={id("email")}
-          name="email"
-          type="email"
-          autoComplete="email"
-          value={values.email}
-          onChange={(event) => set("email", event.target.value)}
-          aria-invalid={Boolean(errors.email)}
-          aria-describedby={describe("email")}
-          className={inputClass}
-        />
-      </Field>
-
-      <Field id={id("type")} label="I am enquiring about" error={errors.type} className={showBudget || showDate ? undefined : "sm:col-span-2"}>
-        <Select
-          id={id("type")}
-          name="type"
-          value={values.type}
-          onChange={(value) => set("type", value as EnquiryTypeId)}
-          options={enquiryTypes.map((type) => ({ value: type.id, label: type.label }))}
-        />
-      </Field>
-
-      {showBudget ? (
-        <Field id={id("budget")} label="Budget" optional error={errors.budget}>
-          <Select
-            id={id("budget")}
-            name="budget"
-            value={values.budget}
-            onChange={(value) => set("budget", value)}
-            options={budgetOptions.map((option) => ({ value: option, label: option }))}
-          />
-        </Field>
-      ) : null}
-
-      {full
-        ? extras.map((extra) => (
-            <Field key={extra.name} id={id(extra.name)} label={extra.label} optional>
-              <input
-                id={id(extra.name)}
-                type={extra.type ?? "text"}
-                inputMode={extra.type === "number" ? "numeric" : undefined}
-                min={extra.type === "number" ? 1 : undefined}
-                maxLength={80}
-                placeholder={extra.placeholder}
-                value={extraValues[extra.name] ?? ""}
-                onChange={(event) =>
-                  setExtraValues((current) => ({ ...current, [extra.name]: event.target.value }))
-                }
-                className={inputClass}
-              />
-            </Field>
-          ))
-        : null}
-
-      {showDate ? (
-        <Field id={id("preferredDate")} label="Preferred visit date" optional error={errors.preferredDate}>
+    <form ref={formRef} onSubmit={onSubmit} noValidate>
+      {/* The fieldset switches every field off while the enquiry is being sent. */}
+      <fieldset disabled={submitting} className="grid min-w-0 gap-x-6 gap-y-6 sm:grid-cols-2">
+        <legend className="sr-only">Your enquiry</legend>
+        <Field id={id("name")} label="Full name" error={errors.name} className="sm:col-span-2">
           <input
-            id={id("preferredDate")}
-            name="preferredDate"
-            type="date"
-            value={values.preferredDate}
-            onChange={(event) => set("preferredDate", event.target.value)}
+            id={id("name")}
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            value={values.name}
+            onChange={(event) => set("name", event.target.value)}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={describe("name")}
             className={inputClass}
           />
         </Field>
-      ) : null}
 
-      {full ? (
-        <Field id={id("message")} label="Message" optional error={errors.message} className="sm:col-span-2">
-          {context.villaName ? (
-            <p className="mt-2 inline-block bg-mist px-3 py-1.5 text-xs text-graphite">
-              Villa name requested: <strong className="font-semibold text-ink">{context.villaName}</strong>
-            </p>
-          ) : null}
-          <textarea
-            id={id("message")}
-            name="message"
-            rows={3}
-            value={values.message}
-            onChange={(event) => set("message", event.target.value)}
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={describe("message")}
-            className={cn(inputClass, "resize-y")}
+        <Field id={id("phone")} label="Mobile or WhatsApp number" error={errors.phone}>
+          <input
+            id={id("phone")}
+            name="phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            required
+            maxLength={17}
+            placeholder="10-digit mobile number"
+            value={values.phone}
+            onChange={(event) => set("phone", event.target.value)}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={describe("phone")}
+            className={inputClass}
           />
         </Field>
-      ) : null}
 
-      {/* Honeypot: hidden from people, tempting to bots. */}
-      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <label htmlFor={id("hp")}>Leave this field empty</label>
-        <input
-          id={id("hp")}
-          name="hp_field"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={values.hp_field}
-          onChange={(event) => set("hp_field", event.target.value)}
-        />
-      </div>
-
-      <div className="sm:col-span-2">
-        <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-graphite">
+        <Field id={id("email")} label="Email address" optional error={errors.email}>
           <input
-            name="consent"
-            type="checkbox"
-            checked={values.consent}
-            onChange={(event) => set("consent", event.target.checked)}
-            aria-invalid={Boolean(errors.consent)}
-            aria-describedby={describe("consent")}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
+            id={id("email")}
+            name="email"
+            type="email"
+            autoComplete="email"
+            value={values.email}
+            onChange={(event) => set("email", event.target.value)}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={describe("email")}
+            className={inputClass}
           />
-          <span>I agree that Bilva Resorts may contact me about this enquiry by phone, WhatsApp or email.</span>
-        </label>
-        {errors.consent ? (
-          <p id={`${id("consent")}-error`} className="mt-1.5 text-xs text-danger">
-            {errors.consent}
-          </p>
-        ) : null}
-      </div>
+        </Field>
 
-      <div className="sm:col-span-2">
-        <button type="submit" disabled={status === "submitting"} className={buttonClass("solid-dark", "w-full")}>
-          {status === "submitting" ? "Sending…" : submitLabel}
-        </button>
-        <p aria-live="polite" className={cn("mt-3 text-xs", status === "error" ? "text-danger" : "sr-only")}>
-          {status === "error" ? serverMessage : ""}
-        </p>
-      </div>
+        <Field
+          id={id("type")}
+          label="I am enquiring about"
+          error={errors.type}
+          className={showBudget || showDate ? undefined : "sm:col-span-2"}
+        >
+          <Select
+            id={id("type")}
+            name="type"
+            value={values.type}
+            onChange={(value) => set("type", value as EnquiryTypeId)}
+            options={enquiryTypes.map((type) => ({ value: type.id, label: type.label }))}
+          />
+        </Field>
+
+        {showBudget ? (
+          <Field id={id("budget")} label="Budget" optional error={errors.budget}>
+            <Select
+              id={id("budget")}
+              name="budget"
+              value={values.budget}
+              onChange={(value) => set("budget", value)}
+              options={budgetOptions.map((option) => ({ value: option, label: option }))}
+            />
+          </Field>
+        ) : null}
+
+        {full
+          ? extras.map((extra) => (
+              <Field key={extra.name} id={id(extra.name)} label={extra.label} optional>
+                <input
+                  id={id(extra.name)}
+                  type={extra.type ?? "text"}
+                  inputMode={extra.type === "number" ? "numeric" : undefined}
+                  min={extra.type === "number" ? 1 : undefined}
+                  maxLength={80}
+                  placeholder={extra.placeholder}
+                  value={extraValues[extra.name] ?? ""}
+                  onChange={(event) =>
+                    setExtraValues((current) => ({ ...current, [extra.name]: event.target.value }))
+                  }
+                  className={inputClass}
+                />
+              </Field>
+            ))
+          : null}
+
+        {showDate ? (
+          <Field id={id("preferredDate")} label="Preferred visit date" optional error={errors.preferredDate}>
+            <input
+              id={id("preferredDate")}
+              name="preferredDate"
+              type="date"
+              value={values.preferredDate}
+              onChange={(event) => set("preferredDate", event.target.value)}
+              className={inputClass}
+            />
+          </Field>
+        ) : null}
+
+        {full ? (
+          <Field id={id("message")} label="Message" optional error={errors.message} className="sm:col-span-2">
+            <textarea
+              id={id("message")}
+              name="message"
+              rows={3}
+              value={values.message}
+              onChange={(event) => set("message", event.target.value)}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={describe("message")}
+              className={cn(inputClass, "resize-y")}
+            />
+          </Field>
+        ) : null}
+
+        {/* Honeypot: hidden from people, tempting to bots. */}
+        <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+          <label htmlFor={id("hp")}>Leave this field empty</label>
+          <input
+            id={id("hp")}
+            name="hp_field"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={values.hp_field}
+            onChange={(event) => set("hp_field", event.target.value)}
+          />
+        </div>
+
+        <div className="sm:col-span-2">
+          <label className="flex cursor-pointer items-start gap-3 text-xs leading-5 text-graphite">
+            <input
+              name="consent"
+              type="checkbox"
+              checked={values.consent}
+              onChange={(event) => set("consent", event.target.checked)}
+              aria-invalid={Boolean(errors.consent)}
+              aria-describedby={describe("consent")}
+              className="mt-0.5 h-4 w-4 shrink-0 accent-ink"
+            />
+            <span>I agree that Bilva Resorts may contact me about this enquiry by phone, WhatsApp or email.</span>
+          </label>
+          {errors.consent ? (
+            <p id={`${id("consent")}-error`} className="mt-1.5 text-xs text-danger">
+              {errors.consent}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="sm:col-span-2">
+          <button type="submit" aria-busy={submitting} className={buttonClass("solid-dark", "w-full")}>
+            {submitting ? (
+              <>
+                <Spinner />
+                Sending
+              </>
+            ) : (
+              submitLabel
+            )}
+          </button>
+        </div>
+      </fieldset>
+      <p role="alert" className={cn("text-sm text-danger", status === "error" ? "mt-3" : "sr-only")}>
+        {status === "error" ? serverMessage : ""}
+      </p>
     </form>
   );
 }

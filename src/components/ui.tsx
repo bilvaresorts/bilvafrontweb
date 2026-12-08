@@ -153,6 +153,26 @@ export function Arrow({ className }: { className?: string }) {
   );
 }
 
+/** Turns while a form is being sent. */
+export function Spinner({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" className={cn("h-4 w-4 shrink-0 animate-spin", className)}>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2.5" opacity="0.25" />
+      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A padlock, for things that are sent on request. */
+export function LockIcon({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" fill="none" className={cn("h-3.5 w-3.5 shrink-0", className)}>
+      <rect x="2.75" y="7" width="10.5" height="7" rx="1" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" strokeWidth="1.3" />
+    </svg>
+  );
+}
+
 /** Uppercase text link with an arrow that nudges on hover. */
 export function ArrowLink({
   onDark = false,

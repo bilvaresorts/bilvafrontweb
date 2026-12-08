@@ -237,6 +237,34 @@ details > summary::-webkit-details-marker {
   animation: map-pulse 2.4s ease-out infinite;
 }
 
+/* The popup form: the page dims, then the form rises. A sheet from the bottom on phones, a card on wide screens. */
+@keyframes lead-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lead-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--lead-from, 40%));
+  }
+}
+
+.lead-backdrop {
+  animation: lead-backdrop-in 0.35s ease-out;
+}
+
+.lead-panel {
+  animation: lead-panel-in 0.5s var(--ease-out-soft);
+}
+
+@media (min-width: 768px) {
+  .lead-panel {
+    --lead-from: 28px;
+  }
+}
+
 /* Lightbox image settles in. */
 @keyframes lightbox-in {
   from {

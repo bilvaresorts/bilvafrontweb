@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { EnquirySection, PageHero, SectionHeader, StepRow, pad } from "@/components/blocks";
 import { Calculator } from "@/components/Calculator";
+import { LeadButton } from "@/components/leads/LeadButton";
+import { LockedList, type LockedRow } from "@/components/leads/LockedPreview";
 import { RuleList } from "@/components/page-blocks";
-import { PrefillButton } from "@/components/PrefillButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { RevealCards } from "@/components/RevealCards";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { charges, price, purchaseSteps, reasonsToOwn, rentalProgramme } from "@/lib/content";
 import { formatInr } from "@/lib/format";
 import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
   title: "Villa Investment and Rental Income in Gokarna",
@@ -26,6 +28,22 @@ export const metadata: Metadata = {
 const ledger = [
   { title: "Villa price", text: `From ${price.fromLabel}, paid in four stages linked to construction.` },
   ...charges,
+];
+
+/**
+ * The four payment stages with their rupee amounts held back. The amounts are on
+ * the cost sheet, which is sent on request, so none of them is in this page.
+ */
+const paymentPlan: LockedRow[] = [
+  ...price.stages.map((stage) => ({ label: `${stage.share} of the price`, detail: stage.when })),
+  { label: "GST and charges", detail: "GST, registration and A-Khata, as they apply to you", sample: "₹0,00,000" },
+];
+
+/** Still to be published (see `rentalProgramme`), so they are shared one to one. */
+const programmeTerms: LockedRow[] = [
+  { label: "Management fee", detail: "What Bilva charges to run your villa", sample: "00%" },
+  { label: "Payouts", detail: "How and when rental income reaches you", sample: "00 days" },
+  { label: "Lease-back terms", detail: "Ask us for the current terms", sample: "₹00,000" },
 ];
 
 /** ₹12 lakh a year divided by the nights booked at each occupancy, with no owner days. */
@@ -57,12 +75,9 @@ export default function InvestmentPage() {
         <ButtonLink href="#calculator" variant="solid-light">
           Calculate your returns
         </ButtonLink>
-        <PrefillButton
-          variant="outline-light"
-          prefill={{ type: "investment", message: "Please send me the price list and payment schedule." }}
-        >
-          Get the price list
-        </PrefillButton>
+        <LeadButton lead={leadPresets.price} variant="outline-light" lock>
+          Unlock price list
+        </LeadButton>
       </PageHero>
 
       <Section tone="paper" labelledBy="why-title">
@@ -91,18 +106,30 @@ export default function InvestmentPage() {
                 See what is included
               </ArrowLink>
             </Reveal>
-            <Stagger as="ul" className="self-start border-t border-rule" gap={0.08}>
-              {ledger.map((item) => (
-                <StaggerItem
-                  as="li"
-                  key={item.title}
-                  className="grid gap-1 border-b border-rule py-5 sm:grid-cols-[13rem_1fr] sm:gap-8"
-                >
-                  <h3 className="text-sm font-semibold uppercase tracking-display">{item.title}</h3>
-                  <p className="text-sm leading-6 text-graphite">{item.text}</p>
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <div className="self-start">
+              <Stagger as="ul" className="border-t border-rule" gap={0.08}>
+                {ledger.map((item) => (
+                  <StaggerItem
+                    as="li"
+                    key={item.title}
+                    className="grid gap-1 border-b border-rule py-5 sm:grid-cols-[13rem_1fr] sm:gap-8"
+                  >
+                    <h3 className="text-sm font-semibold uppercase tracking-display">{item.title}</h3>
+                    <p className="text-sm leading-6 text-graphite">{item.text}</p>
+                  </StaggerItem>
+                ))}
+              </Stagger>
+              {/* The same four stages in rupees are on the cost sheet. The button opens the popup form. */}
+              <Reveal className="mt-10" delay={0.1}>
+                <LockedList
+                  title="Payment plan in rupees"
+                  rows={paymentPlan}
+                  text="Your cost sheet shows each stage in rupees, with the taxes and charges that apply to you."
+                  cta="Unlock cost sheet"
+                  lead={leadPresets.price}
+                />
+              </Reveal>
+            </div>
           </div>
         </Container>
       </Section>
@@ -124,26 +151,37 @@ export default function InvestmentPage() {
             <SectionHeader id="programme-title" eyebrow="Rental income" light="Enjoy it." bold="Or let it earn." column>
               <p>Away from your villa? Rent it out, and Bilva manages it. Each step shows who does what.</p>
             </SectionHeader>
-            <Stagger as="ol" className="border-t border-rule" gap={0.1}>
-              {rentalProgramme.map((item, index) => (
-                <StaggerItem as="li" key={item.title} from="left" className="flex gap-5 border-b border-rule py-6">
-                  <span className="pt-1 text-[11px] tabular-nums text-stone">{pad(index)}</span>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold">{item.title}</h3>
-                    <p className="mt-2 max-w-xl text-sm leading-6 text-graphite">{item.text}</p>
-                  </div>
-                  <span
-                    className={
-                      item.who === "Bilva"
-                        ? "self-start bg-ink px-2.5 py-1 text-[9px] font-semibold uppercase tracking-button text-paper"
-                        : "self-start border border-ink px-2.5 py-1 text-[9px] font-semibold uppercase tracking-button text-ink"
-                    }
-                  >
-                    {item.who}
-                  </span>
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <div>
+              <Stagger as="ol" className="border-t border-rule" gap={0.1}>
+                {rentalProgramme.map((item, index) => (
+                  <StaggerItem as="li" key={item.title} from="left" className="flex gap-5 border-b border-rule py-6">
+                    <span className="pt-1 text-[11px] tabular-nums text-stone">{pad(index)}</span>
+                    <div className="flex-1">
+                      <h3 className="text-lg font-semibold">{item.title}</h3>
+                      <p className="mt-2 max-w-xl text-sm leading-6 text-graphite">{item.text}</p>
+                    </div>
+                    <span
+                      className={
+                        item.who === "Bilva"
+                          ? "self-start bg-ink px-2.5 py-1 text-[9px] font-semibold uppercase tracking-button text-paper"
+                          : "self-start border border-ink px-2.5 py-1 text-[9px] font-semibold uppercase tracking-button text-ink"
+                      }
+                    >
+                      {item.who}
+                    </span>
+                  </StaggerItem>
+                ))}
+              </Stagger>
+              <Reveal className="mt-10" delay={0.1}>
+                <LockedList
+                  title="Programme terms"
+                  rows={programmeTerms}
+                  text="Fees and terms are shared one to one, so you see the figures that apply today."
+                  cta="Get rental terms"
+                  lead={leadPresets.rental}
+                />
+              </Reveal>
+            </div>
           </div>
         </Container>
       </Section>
@@ -192,11 +230,11 @@ export default function InvestmentPage() {
       <EnquirySection
         light="Talk to us about"
         bold="owning a villa."
-        text="Send your details and we will share the numbers. An estimate sent from the calculator arrives with your enquiry."
+        text="Send your details and we will share the numbers."
         points={["The current cost sheet", "The payment schedule in rupees", "Rental programme terms"]}
         defaultType="investment"
         image={{ src: ref.bandVillaDusk.src }}
-        source="investment page"
+        source="Investment Page Enquiry Form"
       />
     </>
   );

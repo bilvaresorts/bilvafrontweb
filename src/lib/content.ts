@@ -13,10 +13,16 @@ import { ILLUSTRATIVE, ref } from "./images";
 
 const IMPRESSION = "Artist's impression";
 
-/** [sheet] Standard cost sheet, Part A + Part B. */
+/**
+ * The starting price, ₹1.5 Cr, was set by Bilva Resorts on 8 December 2026 and
+ * replaces the ₹1.36 Cr of the earlier cost sheet. The payment stages are from
+ * that sheet. So is `bookingAmount`, which Bilva Resorts has not yet restated
+ * for the new price: confirm it before launch. It is only the starting value of
+ * one field in the calculator.
+ */
 export const price = {
-  total: 13600000,
-  fromLabel: "₹1.36 Cr",
+  total: 15000000,
+  fromLabel: "₹1.5 Cr",
   bookingAmount: 3132000,
   footnote:
     "Price covers the villa, villa amenities and interiors. GST, registration and statutory charges are extra. Prices may change.",
@@ -205,7 +211,7 @@ export const atAGlance = [
   { value: "2", label: "Bedrooms in every villa" },
   { value: "2,000 sq ft", label: "Built-up area" },
   { value: "40 ft × 80 ft", label: "Plot" },
-  { value: "₹1.36 Cr", label: "Price from, plus taxes" },
+  { value: price.fromLabel, label: "Price from, plus taxes" },
 ];
 
 /** [sheet] Notes printed on the cost sheet. */
@@ -336,7 +342,7 @@ export const faqGroups = [
     items: [
       {
         q: "What is the price of a villa?",
-        a: "Villas start from ₹1.36 Cr. GST, registration and statutory charges are extra. Send an enquiry and we will share the current cost sheet.",
+        a: `Villas start from ${price.fromLabel}. GST, registration and statutory charges are extra. Send an enquiry and we will share the current cost sheet.`,
       },
       faqs[0],
       faqs[1],

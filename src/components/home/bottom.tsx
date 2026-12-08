@@ -175,7 +175,7 @@ export function FinalEnquiry() {
         "Clear answers on ownership and the rental programme",
       ]}
       image={{ src: ref.bandDuskLoungers.src }}
-      source="home: final enquiry"
+      source="Home Page Enquiry Form"
     />
   );
 }

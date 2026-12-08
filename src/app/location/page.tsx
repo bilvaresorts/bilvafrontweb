@@ -6,6 +6,7 @@ import { RevealCards } from "@/components/RevealCards";
 import { ButtonLink, Container, Section, buttonClass, cn } from "@/components/ui";
 import { connectivity, distanceNote, locationHighlights, routeFromHighway, themes } from "@/lib/content";
 import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { leadPresets } from "@/lib/lead-presets";
 import { mapsUrl, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -134,7 +135,7 @@ export default function LocationPage() {
         bold="the location."
         text="Tell us when you would like to visit and we will confirm a time and send directions."
         image={{ src: ref.bandPoolPlants.src }}
-        primary={{ label: "Request a site visit", type: "site-visit", message: "I would like to visit the site." }}
+        primary={{ label: "Request a site visit", lead: leadPresets.visit }}
         secondary={{ label: "See the villas", href: "/villas" }}
       />
     </>

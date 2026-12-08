@@ -3,7 +3,7 @@ import { EnquirySection, PageHero, SectionHeader, StepRow } from "@/components/b
 import { RuleList, Split } from "@/components/page-blocks";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
-import { bookingNotes, bookingSteps, stayFeatures } from "@/lib/content";
+import { bookingNotes, bookingSteps, price, stayFeatures } from "@/lib/content";
 import { ILLUSTRATIVE, ref } from "@/lib/images";
 
 export const metadata: Metadata = {
@@ -101,7 +101,7 @@ export default function BookingPage() {
                 <span className="block font-bold">your own.</span>
               </h2>
               <p className="mt-6 max-w-md text-base leading-7 text-graphite">
-                Villas are for sale from ₹1.36 Cr, plus taxes and charges.
+                Villas are for sale from {price.fromLabel}, plus taxes and charges.
               </p>
               <ArrowLink href="/villas" className="mt-6">
                 Buy a villa
@@ -119,7 +119,7 @@ export default function BookingPage() {
         points={["No payment is taken now", "Your dates go on our list", "We contact you when stays open"]}
         defaultType="booking"
         image={{ src: ref.bandTerraceDusk.src }}
-        source="booking page"
+        source="Villa Stay Booking Request"
         submitLabel="Send booking request"
         extras={[
           { name: "checkIn", label: "Check-in date", type: "date" },

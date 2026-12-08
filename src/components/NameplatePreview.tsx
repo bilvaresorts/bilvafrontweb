@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useId, useState } from "react";
 import { nakshatras } from "@/lib/content";
-import { goToEnquiry } from "./PrefillButton";
+import { useLead } from "./leads/LeadProvider";
 import { Select } from "./Select";
 import { buttonClass } from "./ui";
 
@@ -16,6 +16,7 @@ const fieldClass =
  */
 export function NameplatePreview() {
   const uid = useId();
+  const { openLead } = useLead();
   const [ownerName, setOwnerName] = useState("");
   const [star, setStar] = useState("Sravana");
   const villaName = `Villa ${star}`;
@@ -55,12 +56,19 @@ export function NameplatePreview() {
         <button
           type="button"
           className={buttonClass("solid-light", "mt-9 w-full sm:w-auto")}
+          aria-haspopup="dialog"
           onClick={() =>
-            goToEnquiry({
+            openLead({
+              source: "Villa Naming Request",
+              eyebrow: "Your villa. Your identity.",
+              title: `Name your villa ${villaName}`,
+              subtitle:
+                "Leave your details and we will explain how villa naming works. The name is confirmed with you at booking.",
+              submitLabel: "Personalise my villa",
               name: ownerName.trim(),
-              type: "villa",
-              message: `I would like to name my villa ${villaName}.`,
-              context: { nakshatra: star, villaName },
+              note: `I would like to name my villa ${villaName} (Nakshatram: ${star}).`,
+              noteLabel: `Villa name requested: ${villaName}`,
+              promise: "We have noted the name you chose.",
             })
           }
         >

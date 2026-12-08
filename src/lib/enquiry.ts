@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { price } from "./content";
+import { PHONE_ERROR, isIndianMobile } from "./leads";
 
 export const enquiryTypes = [
   { id: "villa", label: "Villa purchase" },
@@ -15,23 +17,20 @@ export type EnquiryTypeId = (typeof enquiryTypes)[number]["id"];
 const typeIds = enquiryTypes.map((t) => t.id) as [EnquiryTypeId, ...EnquiryTypeId[]];
 
 export const budgetOptions = [
-  "One villa, around ₹1.4 Cr",
+  `One villa, around ${price.fromLabel}`,
   "Two villas",
   "More than two villas",
   "Still deciding",
 ];
 
-/** Shared by the form (client) and the API route (server). */
+/** What the long enquiry form checks before it sends a lead to the Google Sheet. */
 export const enquirySchema = z.object({
   name: z
     .string()
     .trim()
     .min(2, "Please enter your name")
     .max(80, "Please shorten your name"),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\+?[0-9][0-9\s-]{7,16}$/, "Enter a phone number with 8 to 15 digits"),
+  phone: z.string().trim().refine(isIndianMobile, PHONE_ERROR),
   email: z
     .string()
     .trim()
@@ -40,14 +39,8 @@ export const enquirySchema = z.object({
   type: z.enum(typeIds),
   budget: z.string().max(60).optional(),
   preferredDate: z.string().max(20).optional(),
-  message: z.string().trim().max(1500, "Please keep the message under 1,500 characters").optional(),
+  message: z.string().trim().max(1200, "Please keep the message under 1,200 characters").optional(),
   consent: z.boolean().refine((v) => v === true, "Please tick the box so we can contact you"),
-  /** Page or section the enquiry came from. */
-  source: z.string().max(120).optional(),
-  /** Structured extras, such as a Nakshatra name or calculator inputs. */
-  context: z.record(z.string(), z.string().max(200)).optional(),
-  /** Honeypot. Real visitors never see or fill this field. */
-  hp_field: z.string().max(200).optional(),
 });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;

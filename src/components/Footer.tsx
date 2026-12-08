@@ -33,14 +33,14 @@ export function Footer() {
       <Container className="py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            {/* The full logo as supplied, cut out of its background so it sits straight on the footer. */}
+            {/* The full Bilva Resorts logo in white, with the two rules beside RESORTS, straight on the footer. */}
             <Link href="/" aria-label="Bilva Resorts, home" className="inline-block">
               <Image
-                src="/brand/logo.png"
+                src="/brand/bilva-logo-white.png"
                 alt="Bilva Resorts"
-                width={941}
-                height={591}
-                sizes="210px"
+                width={1085}
+                height={643}
+                sizes="220px"
                 className="h-28 w-auto md:h-32"
               />
             </Link>

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { NextStep, NumberedList, PageHero, SectionHeader } from "@/components/blocks";
-import { EnquireLink } from "@/components/PrefillButton";
+import { LeadButton } from "@/components/leads/LeadButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { ArrowLink, Container, Eyebrow, Section } from "@/components/ui";
 import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { leadPresets } from "@/lib/lead-presets";
 import { site } from "@/lib/site";
 import { reviewPrinciples, testimonials, type Testimonial } from "@/lib/testimonials";
 
@@ -94,15 +95,12 @@ export default function TestimonialsPage() {
         image={{ ...ref.heroArchedPool, note: ILLUSTRATIVE }}
         summary="What owners and guests say about Bilva Resorts. We publish only genuine reviews, with the reviewer's permission."
       >
-        <EnquireLink prefill={{ type: "site-visit", message: "I would like to visit the site." }}>
+        <LeadButton lead={leadPresets.visit} variant="solid-light">
           Visit the site
-        </EnquireLink>
-        <EnquireLink
-          variant="outline-light"
-          prefill={{ type: "general", message: "I would like to share a review of Bilva Resorts." }}
-        >
+        </LeadButton>
+        <LeadButton lead={leadPresets.review} variant="outline-light">
           Share your review
-        </EnquireLink>
+        </LeadButton>
       </PageHero>
 
       <Section tone="mist" labelledBy="stories-title">
@@ -196,13 +194,9 @@ export default function TestimonialsPage() {
                 anything you say is published.
               </p>
               <div className="mt-7">
-                <EnquireLink
-                  variant="outline-dark"
-                  prefill={{ type: "general", message: "I would like to share a review of Bilva Resorts." }}
-                  arrow
-                >
+                <LeadButton lead={leadPresets.review} variant="outline-dark" arrow>
                   Share your review
-                </EnquireLink>
+                </LeadButton>
               </div>
             </Reveal>
           </div>
@@ -214,7 +208,7 @@ export default function TestimonialsPage() {
         bold="Bilva Resorts."
         text="Choose a date that suits you and our team will show you the site and the villa."
         image={{ src: ref.bandDuskLoungers.src }}
-        primary={{ label: "Schedule a site visit", type: "site-visit", message: "I would like to visit the site." }}
+        primary={{ label: "Schedule a site visit", lead: leadPresets.visit }}
         secondary={{ label: "See the villas", href: "/villas" }}
       />
     </>

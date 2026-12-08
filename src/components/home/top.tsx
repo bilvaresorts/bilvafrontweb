@@ -1,9 +1,11 @@
-import { ownershipPoints } from "@/lib/content";
+import { ownershipPoints, price } from "@/lib/content";
 import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { LEAD_BADGE, leadPresets } from "@/lib/lead-presets";
 import { SectionHeader, StepRow, VillaCard } from "../blocks";
 import { ExpandingPanels, type Panel } from "../ExpandingPanels";
+import { LedgerPreview, LockedCard, PhotoPreview } from "../leads/LockedPreview";
 import { IMPRESSION } from "../Photo";
-import { Reveal } from "../Reveal";
+import { Reveal, Stagger, StaggerItem } from "../Reveal";
 import { ArrowLink, Container, Eyebrow, Heading, Section } from "../ui";
 
 /*
@@ -86,6 +88,56 @@ export function VillaOffer() {
         <div className="mt-8 md:mt-14">
           <VillaCard />
         </div>
+
+        {/*
+          Three things Bilva Resorts sends on request. Each card shows what it is, keeps the
+          detail back, and its button opens the popup form with a heading of its own.
+        */}
+        <Reveal className="mt-14 flex flex-col gap-5 md:mt-20 md:flex-row md:items-end md:justify-between">
+          <div>
+            <Eyebrow>On request</Eyebrow>
+            <h3 className="mt-4 text-[1.75rem] uppercase leading-[1.02] tracking-display md:text-4xl">
+              <span className="block font-light">The details we share</span>
+              <span className="block font-bold">one to one.</span>
+            </h3>
+          </div>
+          <p className="self-start bg-ink px-3.5 py-2 text-[10px] font-semibold uppercase leading-4 tracking-[0.2em] text-paper md:self-auto">
+            {LEAD_BADGE}
+          </p>
+        </Reveal>
+        <Stagger className="mt-8 grid gap-4 md:mt-10 md:grid-cols-3 md:gap-5" gap={0.12}>
+          <StaggerItem>
+            <LockedCard
+              label="01 · Cost sheet"
+              title="Complete price and payment plan"
+              text="Each of the four payment stages in rupees, with GST and the charges on top."
+              cta="Unlock price list"
+              lead={leadPresets.price}
+              preview={<LedgerPreview rows={price.stages} />}
+            />
+          </StaggerItem>
+          <StaggerItem>
+            <LockedCard
+              label="02 · Plans"
+              title="Master plan and brochure"
+              text="Where each of the 40 villas sits, with the villa, the resort and the location in one document."
+              cta="View master plan"
+              lead={leadPresets.brochure}
+              preview={<PhotoPreview src={ref.siteAerial.src} note={ILLUSTRATIVE} />}
+            />
+          </StaggerItem>
+          <StaggerItem>
+            <LockedCard
+              label="03 · Site visit"
+              title="A private site visit"
+              text="See the location and the model villa at a time that suits you."
+              cta="Request site visit"
+              lead={leadPresets.visit}
+              lock={false}
+              preview={<PhotoPreview src="/images/site-entrance.jpg" blurred={false} chip="By appointment" />}
+            />
+          </StaggerItem>
+        </Stagger>
       </Container>
     </Section>
   );

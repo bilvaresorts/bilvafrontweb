@@ -2,9 +2,10 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { inclusions, price } from "@/lib/content";
 import type { EnquiryTypeId } from "@/lib/enquiry";
+import { leadPresets, type LeadRequest } from "@/lib/lead-presets";
 import { EnquiryForm, type ExtraField } from "./EnquiryForm";
+import { LeadButton } from "./leads/LeadButton";
 import { IMPRESSION, Photo } from "./Photo";
-import { EnquireLink, PrefillButton } from "./PrefillButton";
 import { CountUp, ParallaxLayer, Reveal, Stagger, StaggerItem, StaggerLine } from "./Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, cn } from "./ui";
 import { WhatsAppButton } from "./WhatsApp";
@@ -239,13 +240,10 @@ export function VillaCard({ detailsHref = "/villas" }: { detailsHref?: string | 
               See specification and floor plan
             </ButtonLink>
           ) : null}
-          <PrefillButton
-            targetId="enquire"
-            variant={detailsHref ? "outline-dark" : "solid-dark"}
-            prefill={{ type: "villa", message: "Please send me the price list and payment schedule." }}
-          >
-            Get the price list
-          </PrefillButton>
+          {/* The full cost sheet is sent on request: this opens the popup form. */}
+          <LeadButton lead={leadPresets.price} variant={detailsHref ? "outline-dark" : "solid-dark"} lock>
+            Unlock price list
+          </LeadButton>
         </div>
         <p className="mt-6 text-[11px] leading-5 text-stone">*{price.footnote}</p>
       </div>
@@ -374,9 +372,9 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 /**
  * The closing band for pages that have no form of their own. The full enquiry
- * form lives on the pages whose job it is (Home, Villas, Personalise, the
- * calculator, the Hotel and Contact); every other page ends with this instead,
- * so the same form is not repeated down the whole site.
+ * form lives on the pages whose job it is (Home, Villas, Invest, Booking, the
+ * Hotel and Contact); every other page ends with this instead, and its main
+ * button opens the popup form.
  */
 export function NextStep({
   eyebrow = "Next step",
@@ -392,8 +390,8 @@ export function NextStep({
   bold: string;
   text: string;
   image?: { src: string; position?: string };
-  /** Opens the enquiry form on the Contact page with this subject already chosen. */
-  primary: { label: string; type: EnquiryTypeId; message?: string };
+  /** Opens the popup form with this heading and source label. */
+  primary: { label: string; lead: LeadRequest; lock?: boolean };
   /** A second way onward, usually the page that covers the topic in full. */
   secondary?: { label: string; href: string };
 }) {
@@ -421,9 +419,9 @@ export function NextStep({
             <p className="mt-5 max-w-lg text-base leading-7 text-paper/75">{text}</p>
           </div>
           <div className="flex shrink-0 flex-wrap gap-3">
-            <EnquireLink prefill={{ type: primary.type, message: primary.message }} arrow>
+            <LeadButton lead={primary.lead} variant="solid-light" lock={primary.lock} arrow={!primary.lock}>
               {primary.label}
-            </EnquireLink>
+            </LeadButton>
             {secondary ? (
               <ButtonLink href={secondary.href} variant="outline-light">
                 {secondary.label}
@@ -512,7 +510,6 @@ export function EnquirySection({
               source={source}
               extras={extras}
               submitLabel={submitLabel}
-              acceptPrefill
             />
           </Reveal>
         </div>

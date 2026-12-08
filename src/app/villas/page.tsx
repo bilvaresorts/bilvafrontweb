@@ -13,13 +13,13 @@ import { NameplatePreview } from "@/components/NameplatePreview";
 import { PlanSlot, Split, TileGrid } from "@/components/page-blocks";
 import { Reveal } from "@/components/Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
-import { atAGlance, faqGroups, modelVillaRooms, namingSteps, resortAmenities } from "@/lib/content";
+import { atAGlance, faqGroups, modelVillaRooms, namingSteps, price, resortAmenities } from "@/lib/content";
 import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
   title: "2-Bedroom Private Pool Villas in Gokarna",
-  description:
-    "About 40 private villas at Bilva Resorts, Gokarna. Two bedrooms, a private pool and 2,000 sq ft of built-up area, from ₹1.36 Cr plus taxes.",
+  description: `About 40 private villas at Bilva Resorts, Gokarna. Two bedrooms, a private pool and 2,000 sq ft of built-up area, from ${price.fromLabel} plus taxes.`,
 };
 
 /*
@@ -106,18 +106,23 @@ export default function VillasPage() {
       <Section tone="mist" id="plans" labelledBy="plans-title">
         <Container>
           <SectionHeader id="plans-title" eyebrow="Plans" light="Floor plan and" bold="site layout.">
-            <p>2,000 sq ft on a 40 ft by 80 ft plot. Ask us and we will send the current plan.</p>
+            <p>2,000 sq ft on a 40 ft by 80 ft plot. Both drawings are sent on request.</p>
           </SectionHeader>
-          <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-2 md:gap-8">
+          {/* The drawings are sent one to one. Each button opens the popup form. */}
+          <div className="mt-10 grid gap-6 md:mt-14 md:grid-cols-2 md:gap-8">
             <PlanSlot
               label="Villa floor plan"
-              text="The drawing will open at full size here, with room dimensions."
+              text="Every room with its dimensions, sent to your phone."
               image={ref.planLiving}
+              cta="Request floor plan"
+              lead={{ ...leadPresets.plans, title: "Get the villa floor plan", submitLabel: "Send me the floor plan" }}
             />
             <PlanSlot
-              label="Site layout"
-              text="The site layout of the 40 villas will open at full size here."
+              label="Master plan"
+              text="Where each of the 40 villas sits on the site."
               image={ref.siteAerial}
+              cta="View master plan"
+              lead={leadPresets.plans}
             />
           </div>
         </Container>
@@ -181,7 +186,7 @@ export default function VillasPage() {
         text="Tell us how to reach you and we will send the details."
         points={["The full cost sheet", "The four-stage payment schedule", "Which villas are available"]}
         image={{ src: ref.bandBlueDusk.src }}
-        source="villas page"
+        source="Villas Page Enquiry Form"
       />
     </>
   );

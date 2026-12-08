@@ -4,6 +4,7 @@ import { Gallery } from "@/components/Gallery";
 import { Container, Section } from "@/components/ui";
 import { galleryCategories, galleryImages } from "@/lib/gallery";
 import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
   title: "Gallery: Villas, Hotel and Site",
@@ -42,7 +43,7 @@ export default function GalleryPage() {
         bold="you like?"
         text="We will share the price list and arrange a visit, so you can see the site for yourself."
         image={{ src: ref.bandRooftop.src }}
-        primary={{ label: "Get the price list", type: "villa", message: "Please send me the price list and payment schedule." }}
+        primary={{ label: "Unlock price list", lead: leadPresets.price, lock: true }}
         secondary={{ label: "See inside the villa", href: "/villas#rooms" }}
       />
     </>

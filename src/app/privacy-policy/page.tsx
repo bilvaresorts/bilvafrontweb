@@ -44,14 +44,15 @@ export default function PrivacyPolicyPage() {
             <p>
               We use these details only to answer your enquiry: to send you the price list, arrange a site visit,
               explain the rental programme, or tell you when the hotel opens for reservations. We contact you by
-              phone, WhatsApp or email, as you agreed when you ticked the consent box.
+              phone, WhatsApp or email, as you agreed when you sent the form.
             </p>
 
             <h2>Who sees it</h2>
             <p>
               Your details are seen by the Bilva Resorts team that handles enquiries. We do not sell your details
-              or share them for other companies&rsquo; marketing. The services that host this website and deliver
-              our email process the data on our behalf.
+              or share them for other companies&rsquo; marketing. Enquiries are kept in a Google Sheets
+              spreadsheet in Bilva Resorts&rsquo; own Google account, so Google processes the data on our behalf,
+              as does the service that hosts this website.
             </p>
 
             <h2>How long we keep it</h2>
@@ -64,6 +65,11 @@ export default function PrivacyPolicyPage() {
             <p>
               This website does not set advertising cookies. If we add analytics, they will stay switched off
               until you accept them in the cookie notice.
+            </p>
+            <p>
+              So that the enquiry form does not open by itself more than once, the website keeps a short note
+              in your browser for the length of your visit. It holds none of your details and is cleared when
+              you close the tab.
             </p>
             <p>
               The map on this website is our own illustration and loads nothing from other companies. Its pin

@@ -1,8 +1,9 @@
 # Bilva Resorts website
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 and Motion.
-Built to the approved PRD. Current state: all pages built; awaiting content,
-contact details and the enquiry database and email connection.
+Built to the approved PRD. Current state: all pages built; every form sends its lead
+to a Google Sheet once the sheet is connected (see `GOOGLE-SHEETS-SETUP.md`);
+awaiting content and contact details.
 
 ## Run it
 
@@ -26,8 +27,10 @@ Other commands: `npm run build` for a production build, `npm run lint` for ESLin
 | `src/app/globals.css` | Design tokens: colours, letter-spacing, motion |
 | `src/lib/site.ts` | Site settings: contact details, navigation, launch flag, RERA number |
 | `src/lib/content.ts` | Home page content, price figures, Nakshatra list, calculator illustration |
-| `src/lib/enquiry.ts` | Enquiry validation shared by the form and the API |
-| `src/lib/enquiry-store.ts` | Where enquiries are saved |
+| `src/lib/enquiry.ts` | Checks for the long enquiry form |
+| `src/lib/leads.ts` | Sends every form to the Google Sheet; phone and email checks |
+| `src/lib/lead-presets.ts` | The heading, button text and Source label of each popup |
+| `src/components/leads/` | The popup form, the buttons that open it, and the "on request" teaser cards |
 | `src/lib/gallery.ts` | Gallery images, captions and categories |
 | `src/lib/images.ts` | The reference images and where their files are |
 | `src/components/` | Header, footer, form, dropdown, calculator, gallery, map, shared blocks |
@@ -36,8 +39,8 @@ Other commands: `npm run build` for a production build, `npm run lint` for ESLin
 | `src/components/ExpandingPanels.tsx` | Photographs that open on hover or tap |
 | `src/components/RevealCards.tsx` | Short points as cards, one open at a time |
 | `src/app/*/page.tsx` | One file per page |
-| `src/app/api/enquiries/route.ts` | Enquiry API |
-| `scripts/cut-logo.mjs` | Cuts the logo out of its background (see Logo) |
+| `google-apps-script/Code.gs` | The script that runs in Google Sheets and adds the rows |
+| `scripts/make-icon.mjs` | Makes the browser tab icon from the logo (see Logo) |
 
 ## Structure
 
@@ -73,7 +76,7 @@ matching part of the single page (see `redirects` in `next.config.ts`).
 
 The full enquiry form sits on Home, Villas, Invest, Booking, Hotel and Contact. Every
 other page ends with the slim `NextStep` band (`src/components/blocks.tsx`), whose
-button opens the Contact form with the subject already chosen.
+button opens the popup form with a heading that matches the page.
 
 ## Interactive components
 
@@ -131,11 +134,49 @@ Each of these turns on by filling in a value, with no code change:
 - **Villa availability** is behind a `features` flag.
 - **Search engines** are blocked until `launched` is set to `true`.
 
-## Enquiries
+## Leads and Google Sheets
 
-In development, enquiries are appended to `.data/enquiries.jsonl` (ignored by Git).
-In production the API refuses to save until `ENQUIRY_STORE` is configured, so no
-enquiry is dropped silently. The Postgres and email adapters arrive in milestone 4.
+Every form sends its details through `submitLeadToGoogleSheets` in `src/lib/leads.ts`
+to a Google Apps Script web app, which adds one row to a Google Sheet: date, name,
+phone, email, source, message and page address. The script is
+`google-apps-script/Code.gs`. The steps to connect a sheet are in
+`GOOGLE-SHEETS-SETUP.md`.
+
+- The web app address is `WEB_APP_URL` in `src/lib/leads.ts`, connected to the Bilva
+  Resorts sheet on 8 December 2026. `NEXT_PUBLIC_GOOGLE_SCRIPT_URL` (see `.env.example`)
+  replaces it when set. Either way it is built into the site at build time, so redeploy
+  after changing it.
+- Forms sent from a developer's computer land in the real sheet too. Use a test name
+  and delete the row.
+- With no address at all: on a developer's computer the forms work in test mode, say
+  so on the confirmation, and save nothing; on the live site they show an error, so no
+  lead is lost silently.
+- The phone number must be a 10-digit Indian mobile number. +91, a leading 0, spaces
+  and dashes are accepted and removed.
+- A lead counts as sent only when the script answers that the row was saved. A wrong
+  or private deployment shows the visitor an error with their details still in the form.
+
+### The popup form
+
+`LeadProvider` (in the root layout) holds one popup form for the whole site.
+
+- It opens by itself 3.5 seconds after a visitor lands, once per browser session
+  (`sessionStorage` key `bilva:lead-popup`). It waits if the visitor is typing or has
+  the menu or gallery open. It does not open by itself on Contact, Privacy Policy or
+  Terms.
+- Any button can open it: `<LeadButton lead={leadPresets.price}>`, or
+  `useLead().openLead({ source, title, subtitle })` from a client component. The
+  `source` is written to the sheet's Source column.
+- The wording of each popup is in `src/lib/lead-presets.ts`.
+
+### "On request" sections
+
+The cost sheet, the master plan, the floor plan, the brochure and the rental terms are
+shown as teasers: a card or list that names what is inside, with the figures blurred,
+and a button that opens the popup. Nothing real is hidden under the blur. The blurred
+figures are stand-in characters, because Bilva Resorts has not yet supplied these
+documents. The wording therefore says they are "sent", never "download". When the files
+exist, the team sends them to each lead, or the buttons can be changed to open them.
 
 ## Images
 
@@ -156,29 +197,32 @@ enquiry is dropped silently. The Postgres and email adapters arrive in milestone
 
 ## Logo
 
-`brand-source/bilva-resorts-logo.jpg` is the logo Bilva Resorts supplied on 25 November
-2026: a three-leaf mark over BILVA and RESORTS, dark green on cream. The site is black,
-so `scripts/cut-logo.mjs` cuts the logo out of its background and writes:
+`brand-source/` holds the four official logo files (December 2026): white and green,
+each with and without the two lines beside RESORTS. The leaf has one large middle leaf
+and two smaller side leaves; never redraw it. The site uses the white ones, as they are:
 
-- `public/brand/mark.png`: the leaf, transparent, lifted a little so it reads on black.
-- `public/brand/wordmark.png`: the lettering in off-white, for the header, where the
-  logo runs sideways. RESORTS is drawn larger here than in the full logo, and without
-  its two rules, so that it can still be read at header size.
-- `public/brand/logo.png`: the full logo arranged as supplied, with off-white
-  lettering, for the footer.
-- `src/app/icon.png`: the leaf on the logo's own cream, for the browser tab.
+- `public/brand/bilva-logo-no-lines-white.png`: in the header and on the popup form,
+  where the logo is small and the lines would be too fine to see.
+- `public/brand/bilva-logo-white.png`: the full logo with its lines, in the footer.
+- `src/app/icon.png`: the green leaf on white, for the browser tab. Made by
+  `node scripts/make-icon.mjs` from `brand-source/bilva-logo-green.png`.
 
-The logo sits straight on the header and footer, with no tile behind it. To change the
-logo, replace the source file and run `node scripts/cut-logo.mjs` from the project root.
+The white logo goes on black or on a photograph. The green logo goes on white only,
+never on cream, ivory, beige or grey. To change the logo, replace the files in
+`brand-source/` and `public/brand/` under the same names and run the icon script.
 
 ## Temporary content
 
 - No image slot is empty. Four still wait for Bilva's own material and show a reference
   photograph until it arrives: the bathroom render, the 360-degree tour, the villa floor
-  plan and the site layout. The last two are tagged "to follow" and are photographs on
-  purpose; another developer's drawing must never be shown as Bilva's plan. Swap each one
-  in `src/lib/images.ts` (`bathroom`, `tourLiving`, `planLiving`, `siteAerial`).
-- The logo is covered under Logo below.
+  plan and the site layout. The last two are blurred, tagged "On request" and open the
+  popup form; they are photographs on purpose, because another developer's drawing must
+  never be shown as Bilva's plan. Swap each one in `src/lib/images.ts` (`bathroom`,
+  `tourLiving`, `planLiving`, `siteAerial`).
+- The price is `price` in `src/lib/content.ts`: ₹1.5 Cr since 8 December 2026. The
+  booking amount there is still the figure from the earlier cost sheet and needs
+  confirming for the new price. It is only the starting value of one calculator field.
+- The logo is covered under Logo above.
 - The illustrated map in `src/components/LocationMap.tsx` places the site pin from the
   coordinates Bilva supplied; the other features are approximate and not to scale. The
   pin opens the Google Maps link held in `src/lib/site.ts` (`mapsUrl`).

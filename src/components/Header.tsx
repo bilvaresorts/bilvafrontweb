@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { leadPresets } from "@/lib/lead-presets";
 import { nav } from "@/lib/site";
+import { useLead } from "./leads/LeadProvider";
 import { buttonClass, cn } from "./ui";
 
 function subscribeToScroll(onChange: () => void) {
@@ -50,6 +52,7 @@ function PendingLine() {
 
 export function Header() {
   const pathname = usePathname();
+  const { openLead } = useLead();
   const scrolled = useSyncExternalStore(subscribeToScroll, pastHero, () => false);
   /** True once the page has moved at all. Inside a hero this only frosts the header. */
   const moved = useSyncExternalStore(
@@ -112,30 +115,22 @@ export function Header() {
           <Link
             href="/"
             aria-label="Bilva Resorts, home"
-            className="flex shrink-0 items-center gap-2 drop-shadow-[0_1px_8px_rgb(0_0_0/0.45)] md:gap-3.5 lg:gap-2.5 xl:gap-3.5"
+            className="flex shrink-0 items-center drop-shadow-[0_1px_8px_rgb(0_0_0/0.45)]"
             onClick={() => setMenuOpen(false)}
           >
             {/*
-              The logo Bilva Resorts supplied, cut out of its background so it sits straight on the
-              header: the leaf, then the lettering. The sizes keep it clear of the menu at every width.
+              The Bilva Resorts logo in white, exactly as in the brand files: a large middle leaf with
+              two smaller side leaves over BILVA and RESORTS. The width and height are given, so the
+              header keeps its size while the image loads.
             */}
             <Image
-              src="/brand/mark.png"
+              src="/brand/bilva-logo-no-lines-white.png"
               alt=""
-              width={410}
-              height={319}
-              sizes="68px"
+              width={856}
+              height={625}
+              sizes="96px"
               loading="eager"
-              className="h-[34px] w-auto md:h-[52px] lg:h-11 xl:h-[52px]"
-            />
-            <Image
-              src="/brand/wordmark.png"
-              alt=""
-              width={751}
-              height={266}
-              sizes="110px"
-              loading="eager"
-              className="h-[23px] w-auto md:h-[38px] lg:h-7 xl:h-[38px]"
+              className="h-12 w-auto md:h-[62px]"
             />
           </Link>
 
@@ -276,13 +271,17 @@ export function Header() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Written out in full, so the smaller phone size is not overridden by the shared button style. */}
-            <Link
-              href="/contact"
+            <button
+              type="button"
+              aria-haspopup="dialog"
               className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-[4px] border border-paper bg-paper px-3.5 text-[11px] font-semibold uppercase tracking-button text-ink transition-colors duration-200 hover:border-white hover:bg-white max-[349px]:hidden sm:h-12 sm:px-6 sm:text-xs"
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setMenuOpen(false);
+                openLead(leadPresets.header);
+              }}
             >
               Enquire now
-            </Link>
+            </button>
             <button
               type="button"
               className="relative flex h-11 w-11 items-center justify-center text-paper lg:hidden"
@@ -357,13 +356,17 @@ export function Header() {
               </ul>
             </nav>
             <div className="border-t border-paper/10 p-6">
-              <Link
-                href="/contact"
+              <button
+                type="button"
+                aria-haspopup="dialog"
                 className={buttonClass("solid-light", "w-full")}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setMenuOpen(false);
+                  openLead(leadPresets.header);
+                }}
               >
                 Enquire now
-              </Link>
+              </button>
             </div>
       </div>
     </header>

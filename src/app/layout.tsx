@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LeadProvider } from "@/components/leads/LeadProvider";
 import { MotionProvider } from "@/components/Reveal";
 import { WhatsAppFloat } from "@/components/WhatsApp";
 import { site } from "@/lib/site";
@@ -54,13 +55,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <MotionProvider>
-          <Header />
-          {/* Clipped sideways so content sliding in from the right never widens the page. */}
-          <main id="main" className="flex-1 overflow-x-clip">
-            {children}
-          </main>
-          <Footer />
-          <WhatsAppFloat />
+          {/* Holds the popup form: it opens by itself once per visit, and from any button on the site. */}
+          <LeadProvider>
+            <Header />
+            {/* Clipped sideways so content sliding in from the right never widens the page. */}
+            <main id="main" className="flex-1 overflow-x-clip">
+              {children}
+            </main>
+            <Footer />
+            <WhatsAppFloat />
+          </LeadProvider>
         </MotionProvider>
       </body>
     </html>

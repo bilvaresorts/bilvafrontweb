@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { NextStep, PageHero, SectionHeader, pad } from "@/components/blocks";
 import { Split } from "@/components/page-blocks";
-import { EnquireLink } from "@/components/PrefillButton";
+import { LeadButton } from "@/components/leads/LeadButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { themes } from "@/lib/content";
 import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
   title: "About Bilva Resorts, Gokarna",
@@ -53,9 +54,9 @@ export default function AboutPage() {
         <ButtonLink href="/villas" variant="solid-light">
           Explore the villas
         </ButtonLink>
-        <EnquireLink variant="outline-light" prefill={{ type: "general" }}>
+        <LeadButton lead={leadPresets.general} variant="outline-light">
           Enquire now
-        </EnquireLink>
+        </LeadButton>
       </PageHero>
 
       <Section tone="paper" labelledBy="vision-title">
@@ -129,7 +130,7 @@ export default function AboutPage() {
         bold="Bilva Resorts."
         text="Tell us what you would like to know and we will come back to you."
         image={{ src: ref.bandDuskPool.src }}
-        primary={{ label: "Enquire now", type: "general" }}
+        primary={{ label: "Enquire now", lead: leadPresets.general }}
         secondary={{ label: "Read common questions", href: "/faq" }}
       />
     </>

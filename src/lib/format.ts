@@ -4,7 +4,7 @@ const inr = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-/** ₹1,36,00,000 with Indian digit grouping. */
+/** ₹1,50,00,000 with Indian digit grouping. */
 export function formatInr(amount: number): string {
   return inr.format(Math.round(amount));
 }
@@ -14,7 +14,7 @@ export function roundTo(amount: number, step: number): number {
   return Math.round(amount / step) * step;
 }
 
-/** "₹1.36 Cr", "₹12 lakh" or "₹6,575". */
+/** "₹1.5 Cr", "₹12 lakh" or "₹6,575". */
 export function formatInrWords(amount: number): string {
   if (amount >= 10000000) return `₹${trim(amount / 10000000)} Cr`;
   if (amount >= 100000) return `₹${trim(amount / 100000)} lakh`;
