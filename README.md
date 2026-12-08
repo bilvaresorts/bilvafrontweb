@@ -138,7 +138,9 @@ Each of these turns on by filling in a value, with no code change:
 
 Every form sends its details through `submitLeadToGoogleSheets` in `src/lib/leads.ts`
 to a Google Apps Script web app, which adds one row to a Google Sheet: date, name,
-phone, email, source, message and page address. The script is
+phone, email, source, then one column each for the long forms' answers (interest,
+budget, site visit date, check-in, check-out, guests, when to stay), then message and
+page address. The script is
 `google-apps-script/Code.gs`. The steps to connect a sheet are in
 `GOOGLE-SHEETS-SETUP.md`.
 

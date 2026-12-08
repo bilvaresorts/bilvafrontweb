@@ -9,7 +9,7 @@ import {
   type EnquiryTypeId,
   type FieldErrors,
 } from "@/lib/enquiry";
-import { formatPhone, submitLeadToGoogleSheets } from "@/lib/leads";
+import { formatPhone, isLeadDetailKey, submitLeadToGoogleSheets, type LeadDetails } from "@/lib/leads";
 import { Select } from "./Select";
 import { Spinner, buttonClass, cn } from "./ui";
 
@@ -141,22 +141,27 @@ export function EnquiryForm({
       return;
     }
 
-    // The sheet has one Message column. Everything chosen on the form goes into it, each part labelled.
+    // Each answer goes to its own column in the sheet. The Message column holds only what the visitor typed.
     const data = parsed.data;
-    const parts = [`Interest: ${enquiryTypes.find((type) => type.id === data.type)?.label ?? data.type}`];
-    if (data.budget) parts.push(`Budget: ${data.budget}`);
-    if (data.preferredDate) parts.push(`Preferred visit date: ${data.preferredDate}`);
+    const details: LeadDetails = {
+      interest: enquiryTypes.find((type) => type.id === data.type)?.label ?? data.type,
+      budget: data.budget,
+      visitDate: data.preferredDate,
+    };
+    const otherAnswers: string[] = [];
     for (const extra of extras) {
       const answer = (extraValues[extra.name] ?? "").trim();
-      if (answer) parts.push(`${extra.label}: ${answer}`);
+      if (!answer) continue;
+      if (isLeadDetailKey(extra.name)) details[extra.name] = answer;
+      else otherAnswers.push(`${extra.label}: ${answer}`);
     }
-    if (data.message) parts.push(`Message: ${data.message}`);
+    const message = [...otherAnswers, data.message ?? ""].filter(Boolean).join(" | ");
 
     setErrors({});
     setServerMessage("");
     setStatus("submitting");
     const result = await submitLeadToGoogleSheets(
-      { name: data.name, phone: data.phone, email: data.email, source, message: parts.join(" | ") },
+      { name: data.name, phone: data.phone, email: data.email, source, message, details },
       { trap: values.hp_field },
     );
     if (result.ok) {

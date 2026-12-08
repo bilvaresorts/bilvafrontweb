@@ -91,15 +91,29 @@ real sheet. Use a name such as "Test" and delete those rows afterwards.
 
 ## What lands in the sheet
 
-| Column | What it holds |
-| --- | --- |
-| Date & time (IST) | When the lead arrived, in Indian time |
-| Name | As typed |
-| Phone | Ten digits, without +91 |
-| Email | If given |
-| Source | Which form or button the lead came from (see below) |
-| Message | What the visitor asked for, and anything they typed |
-| Page URL | The page they were on |
+Every lead fills the first five columns. The popup form asks only name, phone and
+email, so its rows leave the detail columns empty; the long forms fill the ones
+they ask.
+
+| Column | What it holds | Filled by |
+| --- | --- | --- |
+| Date & time (IST) | When the lead arrived, in Indian time | Every lead |
+| Name | As typed | Every lead |
+| Phone | Ten digits, without +91 | Every lead |
+| Email | If given | Every lead |
+| Source | Which form or button the lead came from (see below) | Every lead |
+| Interest | "I am enquiring about": villa purchase, villa stay, hotel, site visit… | Long forms |
+| Budget | The budget chosen, if any | Long forms, for a villa purchase or investment |
+| Site visit date | The preferred visit date | Long forms, for a site visit |
+| Check-in | Check-in date | Booking page form |
+| Check-out | Check-out date | Booking page form |
+| Guests | Number of guests | Booking and Hotel page forms |
+| When to stay | "When would you like to stay?" | Hotel page form |
+| Message | What the visitor typed. For popup buttons, what they asked for, such as "Please send me the price list" | Most leads |
+| Page URL | The page they were on | Every lead |
+
+The consent tick on the long forms is not a column: those forms cannot be sent
+without it, so every row from them was ticked.
 
 The **Source** column tells you what the visitor clicked:
 
@@ -137,6 +151,11 @@ until you publish the new one:
 
 The URL stays the same. Do not use "New deployment" for this: it creates a second
 URL, and the website would still be sending to the first.
+
+The script finds each column by its heading. If a heading is missing, for example in
+a Leads tab made by an older version of the script, it adds it at the end of the
+heading row. To have the columns in the order above instead, delete or rename the old
+Leads tab before the next lead arrives; the script makes a new one.
 
 ## If leads do not arrive
 

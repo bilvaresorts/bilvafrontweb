@@ -109,7 +109,7 @@ export default function HotelPage() {
         source="Hotel Interest Form"
         submitLabel="Register interest"
         extras={[
-          { name: "travelPeriod", label: "When would you like to stay?", placeholder: "Month and year" },
+          { name: "stayPeriod", label: "When would you like to stay?", placeholder: "Month and year" },
           { name: "guests", label: "Number of guests", type: "number" },
         ]}
         whatsappMessage="Hello, I would like to hear when the Bilva Resorts hotel opens for reservations."

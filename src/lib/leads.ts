@@ -31,7 +31,18 @@ export type LeadPayload = {
   /** The form or button the lead came from, such as "Price Unlock CTA". One column in the sheet. */
   source: string;
   message?: string;
+  /** Answers from the long forms. Each has its own column in the sheet. */
+  details?: LeadDetails;
 };
+
+/** The long forms' extra answers, one sheet column each. A form fills only the ones it asks. */
+export const LEAD_DETAIL_KEYS = ["interest", "budget", "visitDate", "checkIn", "checkOut", "guests", "stayPeriod"] as const;
+export type LeadDetailKey = (typeof LEAD_DETAIL_KEYS)[number];
+export type LeadDetails = Partial<Record<LeadDetailKey, string>>;
+
+export function isLeadDetailKey(key: string): key is LeadDetailKey {
+  return (LEAD_DETAIL_KEYS as readonly string[]).includes(key);
+}
 
 export type LeadField = "name" | "phone" | "email" | "message";
 export type LeadErrors = Partial<Record<LeadField, string>>;
@@ -139,6 +150,8 @@ export async function submitLeadToGoogleSheets(
     source: payload.source,
     message: (payload.message ?? "").trim(),
     pageUrl: window.location.href,
+    // Every key is always sent, empty when the form does not ask it, so each lands in its own column.
+    ...Object.fromEntries(LEAD_DETAIL_KEYS.map((key) => [key, (payload.details?.[key] ?? "").trim().slice(0, 200)])),
   };
 
   if (!isLeadEndpointSet()) {
