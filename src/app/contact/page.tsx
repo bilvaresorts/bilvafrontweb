@@ -4,7 +4,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { Reveal } from "@/components/Reveal";
 import { Container, Eyebrow, Section } from "@/components/ui";
 import { WhatsAppButton } from "@/components/WhatsApp";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,7 +21,7 @@ export default function ContactPage() {
         eyebrow="Contact"
         light="Enquire"
         bold="now"
-        image={{ ...ref.heroPoolLoungers, note: ILLUSTRATIVE }}
+        image={photos.heroContact}
         compact
         summary="One form for villas, stays, the hotel and site visits."
       />

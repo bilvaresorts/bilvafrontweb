@@ -4,7 +4,7 @@ import { NextStep, NumberedList, PageHero, SectionHeader } from "@/components/bl
 import { LeadButton } from "@/components/leads/LeadButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { ArrowLink, Container, Eyebrow, Section } from "@/components/ui";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { leadPresets } from "@/lib/lead-presets";
 import { site } from "@/lib/site";
 import { reviewPrinciples, testimonials, type Testimonial } from "@/lib/testimonials";
@@ -92,7 +92,7 @@ export default function TestimonialsPage() {
         eyebrow="Testimonials"
         light="In their"
         bold="own words."
-        image={{ ...ref.heroArchedPool, note: ILLUSTRATIVE }}
+        image={photos.heroTestimonials}
         summary="What owners and guests say about Bilva Resorts. We publish only genuine reviews, with the reviewer's permission."
       >
         <LeadButton lead={leadPresets.visit} variant="solid-light">
@@ -207,7 +207,7 @@ export default function TestimonialsPage() {
         light="Come and see"
         bold="Bilva Resorts."
         text="Choose a date that suits you and our team will show you the site and the villa."
-        image={{ src: ref.bandDuskLoungers.src }}
+        image={{ src: photos.bandTestimonials.src }}
         primary={{ label: "Schedule a site visit", lead: leadPresets.visit }}
         secondary={{ label: "See the villas", href: "/villas" }}
       />

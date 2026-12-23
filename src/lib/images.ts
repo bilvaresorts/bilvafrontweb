@@ -1,142 +1,167 @@
 /**
- * Reference images.
+ * Site photographs.
  *
- * Every file under /public/images/ref comes from balitecture.com. They are used
- * on Bilva Resorts' confirmation that Balitecture gave permission. They show
- * Balitecture's villas, not Bilva's, so wherever one is shown as a picture
- * (rather than a darkened background) it carries the "Illustrative image" label.
+ * Pictures of Villa Sravana and the site in Gokarna, December 2026: photographs,
+ * film frames, and finished pictures retouched by Bilva. The hotel is still under
+ * construction, so its pictures are renders (see src/lib/gallery.ts).
  *
- * Resolution: each file is kept at the size Balitecture publishes it, which is
- * between 1,600 and 2,880 px wide. Nothing larger exists on their site. Heroes
- * and backgrounds use the 2,400 to 2,880 px photographs; the 1,600 px images
- * are used only where a picture is shown at half width or less.
+ * Heroes have two crops: `src` for wide screens and `mobile` for upright ones, so
+ * the subject is composed for both. IMAGE-MAPPING.md lists the original of each.
  *
  * To replace one, drop a new file in /public/images and change its `src` here.
  */
 
-export const ILLUSTRATIVE = "Illustrative image";
+export type SiteImage = { src: string; alt: string; mobile?: string; position?: string };
 
-export type RefImage = { src: string; alt: string; position?: string };
+const at = (path: string) => `/images/${path}.webp`;
 
-const at = (name: string) => `/images/ref/${name}.jpg`;
+const hero = (name: string) => ({
+  src: at(`hero/desktop/${name}-desktop`),
+  mobile: at(`hero/mobile/${name}-mobile`),
+});
 
-export const ref = {
-  /* Home */
+export const photos = {
+  /* Heroes */
   heroHome: {
-    src: at("hero-home"),
-    alt: "Timber and stone villa with hanging greenery, opening onto a turquoise pool",
+    ...hero("bilva-resort-hero"),
+    alt: "White single-storey villa with warmly lit glass doors, beside its private pool at dusk",
   },
-  intro: {
-    src: at("intro"),
-    alt: "Open-air dining under a thatched roof, beside a pool and an arched timber door",
+  heroVillas: {
+    ...hero("villas-hero"),
+    alt: "Garden beside the private pool, with an arched daybed under a slatted canopy, palms and a white boundary wall",
+  },
+  heroBooking: {
+    ...hero("booking-hero"),
+    alt: "Bedroom with an upholstered bed, patterned cushions and warm lamps, seen past a curtain",
+  },
+  heroHotel: {
+    ...hero("hotel-hero"),
+    alt: "Sun setting over forest and low hills near Gokarna",
+  },
+  heroInvestment: {
+    ...hero("investment-hero"),
+    alt: "Private pool at night, with sun loungers, a parasol and the lit garden pavilion",
+  },
+  heroLocation: {
+    ...hero("location-hero"),
+    alt: "View over green forest to the hills near Gokarna",
+  },
+  heroGallery: {
+    ...hero("gallery-hero"),
+    alt: "Living room with tan leather sofas and a timber ceiling, open to the kitchen and breakfast bar",
+  },
+  heroAbout: {
+    ...hero("about-hero"),
+    alt: "Open garden pavilion with a Buddha mural, wooden seating and a lawn",
+  },
+  heroTestimonials: {
+    ...hero("testimonials-hero"),
+    alt: "Living room in daylight, with leather sofas and pottery in arched wall niches",
+  },
+  heroContact: {
+    ...hero("contact-hero"),
+    alt: "Arched blue front door of Villa Sravana, with blue planters and palms",
+  },
+  heroFaq: {
+    ...hero("faq-hero"),
+    alt: "Leather sofa, timber coffee table and patterned rug, with the kitchen behind",
+  },
+  heroPrivacy: {
+    ...hero("privacy-hero"),
+    alt: "Villa Sravana name on the textured entrance wall, between palms",
+  },
+  heroTerms: {
+    ...hero("terms-hero"),
+    alt: "Garden and palms reflected in the polished kitchen counter",
+  },
+
+  /* Offers */
+  bookingPanel: {
+    src: at("lifestyle/rent-a-villa-loungers"),
+    alt: "Red sun loungers under a parasol by the pool, among palms and flowering plumeria",
+  },
+  stayVilla: {
+    src: at("lifestyle/rent-a-villa-loungers"),
+    alt: "Red sun loungers under a parasol by the pool, among palms and flowering plumeria",
+  },
+  villaCard: {
+    src: at("pool/pool-garden-loungers"),
+    alt: "Sun lounger and parasol on the lawn beside the private pool, with a daybed and palms behind",
+  },
+  villaPortrait: { src: at("villas/exteriors/villa-poolside-portrait"), alt: "" },
+
+  /* Rooms */
+  exterior: {
+    src: at("villas/exteriors/villa-exterior-garden"),
+    alt: "White single-storey villa with full-height glass doors facing its lawn and private pool",
   },
   livingDining: {
-    src: at("living-dining"),
-    alt: "Open-plan dining and living room with a timber table and woven pendant lights",
+    src: at("villas/interiors/villa-living-room"),
+    alt: "Living room with two leather sofas and a timber table on a patterned rug, open to the kitchen",
   },
   bedroom: {
-    src: at("bedroom"),
-    alt: "Bedroom with a low bed, pendant lamps and a large artwork",
+    src: at("bedrooms/master-bedroom"),
+    alt: "Bedroom with an upholstered bed under an arched wall, woven lamps and framed art",
   },
-  poolGarden: {
-    src: at("pool-garden"),
-    alt: "Long turquoise pool running through a tropical garden towards the villa",
+  privatePool: {
+    src: at("pool/private-pool-night"),
+    alt: "Private pool at night, with sun loungers, a parasol and the lit garden pavilion",
+  },
+  kitchen: {
+    src: at("villas/interiors/villa-kitchen"),
+    alt: "Kitchen with blue tiles, open shelves and a breakfast bar under a timber ceiling",
+  },
+  bathroom: {
+    src: at("villas/interiors/villa-bathroom"),
+    alt: "Bathroom with a backlit curved mirror above a white basin on a stone shelf",
+  },
+  outdoorLounge: {
+    src: at("living-spaces/garden-pavilion-evening"),
+    alt: "Garden pavilion with wooden seating and a Buddha mural, lit in the evening",
+  },
+  entrance: {
+    src: at("villas/exteriors/villa-entrance-nameplate"),
+    alt: "Villa entrance with the Villa Sravana name on a white wall, blue planters and palms",
   },
 
-  /* Page heroes */
-  heroWhiteVilla: {
-    src: at("hero-white-villa"),
-    alt: "White two-storey villa with black-framed windows around a turquoise pool",
+  /* Smaller pictures */
+  intro: {
+    src: at("living-spaces/garden-pavilion-daylight"),
+    alt: "Garden pavilion in daylight, with wooden seating around a low table and a Buddha mural",
   },
-  heroResortPool: {
-    src: at("hero-resort-pool"),
-    alt: "Long pool at dusk beside a villa with a timber-slatted roof",
+  poolDaybed: {
+    src: at("pool/pool-daybed-daylight"),
+    alt: "Arched poolside daybed in daylight, framed by tropical planting",
   },
-  heroPoolLifestyle: {
-    src: at("hero-pool-lifestyle"),
-    alt: "Pool terrace with a hanging chair and an open pavilion",
+  nameplate: {
+    src: at("villas/exteriors/villa-sravana-nameplate"),
+    alt: "A carved wooden Villa Sravana nameplate on the villa wall",
   },
-  heroWhiteCourtyard: {
-    src: at("hero-white-courtyard"),
-    alt: "White villa with black-framed windows and a small pool, framed by banana leaves",
+  approachRoad: {
+    src: at("lifestyle/approach-road"),
+    alt: "Approach road past a laterite stone wall, with the villa ahead",
   },
-  heroGreyVilla: {
-    src: at("hero-grey-villa"),
-    alt: "Two-storey grey villa with planted terraces, seen across its pool",
-  },
-  heroThatchPool: {
-    src: at("hero-thatch-pool"),
-    alt: "Curved pool between cream stone walls and a thatched pavilion, under a blue sky",
-  },
-  heroArchedPool: {
-    src: at("hero-arched-pool"),
-    alt: "Villa at dusk with an arched window and two loungers beside a lit pool",
-  },
-  heroTimberPool: {
-    src: at("hero-timber-pool"),
-    alt: "Single-storey villa with a timber-lined roof and glass doors along a turquoise pool",
-  },
-  heroPoolLoungers: {
-    src: at("gallery-pool-loungers"),
-    alt: "Sun loungers beside a narrow pool, under a timber-lined roof",
-  },
-  heroPoolLane: {
-    src: at("hero-pool-lane"),
-    alt: "Long turquoise pool between a timber-clad villa and a wall of tropical planting",
-  },
-  heroGardenWall: {
-    src: at("hero-garden-wall"),
-    alt: "Pool edged by a wall of tropical planting",
-  },
-  heroPoolParasols: {
-    src: at("gallery-pool-deck"),
-    alt: "Timber pool deck with sun loungers and parasols",
+  siteVisit: {
+    src: at("villas/exteriors/villa-entrance-garden"),
+    alt: "White villa entrance with palms, planted beds, blue planters and an arched blue door",
   },
 
   /*
-   * Stand-ins for things still to come: the bathroom render, the floor plan and
-   * the site layout. The last two are photographs on purpose. Another
-   * developer's drawing is never shown as Bilva's plan.
+   * Behind the "on request" cards for the floor plan and the site layout. Both are
+   * blurred photographs on purpose: nothing suggests the drawing itself is in the page.
    */
-  bathroom: {
-    src: at("bathroom"),
-    alt: "Bathroom with a double vanity, two lit mirrors and a stone-walled shower",
-  },
-  planLiving: {
-    src: at("plan-living-kitchen"),
-    alt: "Sunken sofa and kitchen bar opening onto a pool",
-  },
-  siteAerial: {
-    src: at("site-aerial"),
-    alt: "A villa development seen from the air, among fields and trees",
-  },
-
-  /* Rooms and smaller pictures */
-  exterior: {
-    src: at("exterior"),
-    alt: "Villa exterior with planted roof edges, seen across the pool",
-  },
-  kitchen: {
-    src: at("kitchen"),
-    alt: "Kitchen with a lit stone counter, bar stools and dark cabinetry",
-  },
-  outdoorLounge: {
-    src: at("outdoor-lounge"),
-    alt: "Outdoor lounge with white sofas under a timber roof",
-  },
-  poolDeck: {
-    src: at("pool-deck"),
-    alt: "Timber deck with a lounge seat beside a narrow pool",
-  },
+  planLiving: { src: at("villas/interiors/villa-living-kitchen-wide"), alt: "" },
+  siteView: { src: at("villas/exteriors/villa-hillside"), alt: "" },
 
   /* Darkened backgrounds behind the enquiry bands. Decorative, so no alt text is read out. */
-  bandDuskLoungers: { src: at("band-dusk-loungers"), alt: "" },
-  bandBlueDusk: { src: at("band-blue-dusk"), alt: "" },
-  bandVillaDusk: { src: at("band-villa-dusk"), alt: "" },
-  bandTerraceDusk: { src: at("band-terrace-dusk"), alt: "" },
-  bandDuskPool: { src: at("band-dusk-pool"), alt: "" },
-  bandRooftop: { src: at("band-rooftop"), alt: "" },
-  bandPoolPlants: { src: at("band-pool-plants"), alt: "" },
-  bandPoolStone: { src: at("band-pool-stone"), alt: "" },
-  bandNightCourtyard: { src: at("band-night-courtyard"), alt: "" },
-} satisfies Record<string, RefImage>;
+  bandHome: { src: at("backgrounds/villa-lawn-and-pool"), alt: "" },
+  bandTestimonials: { src: at("backgrounds/pool-terrace-night"), alt: "" },
+  bandVillas: { src: at("backgrounds/living-to-garden-night"), alt: "" },
+  bandInvestment: { src: at("backgrounds/villa-terrace-night"), alt: "" },
+  bandBooking: { src: at("backgrounds/garden-view-night"), alt: "" },
+  bandAbout: { src: at("backgrounds/pavilion-lawn-night"), alt: "" },
+  bandGallery: { src: at("backgrounds/daybed-garden-night"), alt: "" },
+  bandLocation: { src: at("backgrounds/forest-valley"), alt: "" },
+  bandFaq: { src: at("backgrounds/kitchen-candle"), alt: "" },
+  bandHotel: { src: at("backgrounds/valley-view"), alt: "" },
+} satisfies Record<string, SiteImage>;

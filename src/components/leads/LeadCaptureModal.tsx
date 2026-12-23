@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { photos } from "@/lib/images";
 import type { LeadRequest } from "@/lib/lead-presets";
 import { formatPhone, submitLeadToGoogleSheets, validateLead, type LeadErrors } from "@/lib/leads";
 import { Spinner, buttonClass, cn } from "../ui";
@@ -158,11 +159,11 @@ export function LeadCaptureModal({
         {/* The villa, beside the form on wide screens. Phones get the form alone, so it fits one screen. */}
         <div className="relative hidden bg-ink md:block">
           <Image
-            src="/images/villa-pool.jpg"
+            src={photos.villaPortrait.src}
             alt=""
             fill
             sizes="(min-width: 768px) 420px, 1px"
-            className="object-cover object-[62%_50%]"
+            className="object-cover"
           />
           <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/20 to-ink/45" />
           <Image
@@ -185,9 +186,6 @@ export function LeadCaptureModal({
               <li className="py-2.5">Paid in four stages, linked to construction</li>
             </ul>
           </div>
-          <span className="absolute bottom-2 right-2 text-[9px] uppercase tracking-[0.16em] text-paper/60">
-            Artist&rsquo;s impression
-          </span>
         </div>
 
         <div

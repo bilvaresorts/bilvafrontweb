@@ -1,5 +1,5 @@
 import { ownershipPoints, price } from "@/lib/content";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { LEAD_BADGE, leadPresets } from "@/lib/lead-presets";
 import { SectionHeader, StepRow, VillaCard } from "../blocks";
 import { ExpandingPanels, type Panel } from "../ExpandingPanels";
@@ -14,10 +14,8 @@ import { ArrowLink, Container, Eyebrow, Heading, Section } from "../ui";
  * way: the villa as a set of rooms to open, then its price; the hotel and villa
  * stays as a pair to compare.
  *
- * Image policy on this page: Bilva's own images appear in three places only:
- * the Villas for sale card, the nameplate beside the Nakshatram dropdown, and
- * the hotel. Every other image is a reference image from balitecture.com (see
- * src/lib/images.ts) and is labelled "Illustrative image".
+ * Image policy on this page: every picture is a photograph of Villa Sravana or the
+ * site (see src/lib/images.ts), except the hotel, which is a render until it is built.
  */
 
 /* 1. Hero: see HomeHero.tsx */
@@ -27,32 +25,27 @@ const villaPanels: Panel[] = [
   {
     title: "Living and dining",
     text: "Sofa, dining table and a 65-inch TV, ready when you arrive.",
-    image: { src: ref.livingDining.src, alt: ref.livingDining.alt },
-    note: ILLUSTRATIVE,
+    image: { src: photos.livingDining.src, alt: photos.livingDining.alt },
   },
   {
     title: "Bedrooms",
     text: "Two bedrooms with beds, mattresses and air conditioning.",
-    image: { src: ref.bedroom.src, alt: ref.bedroom.alt },
-    note: ILLUSTRATIVE,
+    image: { src: photos.bedroom.src, alt: photos.bedroom.alt },
   },
   {
     title: "Private pool",
     text: "Your own pool, with sun loungers beside it.",
-    image: { src: ref.poolGarden.src, alt: ref.poolGarden.alt },
-    note: ILLUSTRATIVE,
+    image: { src: photos.privatePool.src, alt: photos.privatePool.alt },
   },
   {
     title: "Kitchen",
     text: "Fitted with a fridge, gas stove and chimney.",
-    image: { src: ref.kitchen.src, alt: ref.kitchen.alt },
-    note: ILLUSTRATIVE,
+    image: { src: photos.kitchen.src, alt: photos.kitchen.alt },
   },
   {
     title: "Outdoor living",
     text: "A gazebo and an outdoor shower by the pool.",
-    image: { src: ref.outdoorLounge.src, alt: ref.outdoorLounge.alt },
-    note: ILLUSTRATIVE,
+    image: { src: photos.outdoorLounge.src, alt: photos.outdoorLounge.alt },
   },
 ];
 
@@ -123,7 +116,7 @@ export function VillaOffer() {
               text="Where each of the 40 villas sits, with the villa, the resort and the location in one document."
               cta="View master plan"
               lead={leadPresets.brochure}
-              preview={<PhotoPreview src={ref.siteAerial.src} note={ILLUSTRATIVE} />}
+              preview={<PhotoPreview src={photos.siteView.src} />}
             />
           </StaggerItem>
           <StaggerItem>
@@ -134,7 +127,7 @@ export function VillaOffer() {
               cta="Request site visit"
               lead={leadPresets.visit}
               lock={false}
-              preview={<PhotoPreview src="/images/site-entrance.jpg" blurred={false} chip="By appointment" />}
+              preview={<PhotoPreview src={photos.siteVisit.src} blurred={false} chip="By appointment" />}
             />
           </StaggerItem>
         </Stagger>
@@ -182,8 +175,7 @@ const stayPanels: Panel[] = [
     title: "Rent a villa",
     tag: "Opening soon",
     text: "A private pool villa for your holiday. Send your dates and we will contact you when stays open.",
-    image: { src: ref.heroPoolLifestyle.src, alt: ref.heroPoolLifestyle.alt },
-    note: ILLUSTRATIVE,
+    image: { src: photos.stayVilla.src, alt: photos.stayVilla.alt },
     href: "/booking",
     cta: "Request a stay",
   },

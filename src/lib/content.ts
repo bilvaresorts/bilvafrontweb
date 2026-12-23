@@ -9,9 +9,8 @@
  * arithmetic examples, not forecasts.
  */
 
-import { ILLUSTRATIVE, ref } from "./images";
+import { photos } from "./images";
 
-const IMPRESSION = "Artist's impression";
 
 /**
  * The starting price, ₹1.5 Cr, was set by Bilva Resorts on 8 December 2026 and
@@ -267,63 +266,55 @@ export const rentalProgramme = [
   { title: "You receive your share", text: "Bilva reports revenue and costs and pays the share due to you.", who: "Bilva" },
 ];
 
-/** Room by room. Entries without `src` wait for renders. */
+/** Room by room, photographed at Villa Sravana. */
 export const modelVillaRooms = [
   {
     title: "Exterior",
     text: "A single-storey villa in white, with full-height glazing facing the pool.",
-    src: ref.exterior.src,
-    alt: ref.exterior.alt,
-    note: ILLUSTRATIVE,
+    src: photos.exterior.src,
+    alt: photos.exterior.alt,
   },
   {
     title: "Living room",
     text: "Sofa, dining table and a 65-inch television come with the villa.",
-    src: ref.livingDining.src,
-    alt: ref.livingDining.alt,
-    note: ILLUSTRATIVE,
+    src: photos.livingDining.src,
+    alt: photos.livingDining.alt,
   },
   {
     title: "Bedrooms",
     text: "Two bedrooms with beds and 8-inch mattresses. Two air conditioners are included.",
-    src: ref.bedroom.src,
-    alt: ref.bedroom.alt,
-    note: ILLUSTRATIVE,
+    src: photos.bedroom.src,
+    alt: photos.bedroom.alt,
   },
   {
     title: "Private pool",
     text: "Your own swimming pool, with sun loungers beside it.",
-    src: ref.poolGarden.src,
-    alt: ref.poolGarden.alt,
-    note: ILLUSTRATIVE,
+    src: photos.privatePool.src,
+    alt: photos.privatePool.alt,
   },
   {
     title: "Kitchen",
     text: "Fitted with a fridge, gas stove and chimney.",
-    src: ref.kitchen.src,
-    alt: ref.kitchen.alt,
-    note: ILLUSTRATIVE,
+    src: photos.kitchen.src,
+    alt: photos.kitchen.alt,
   },
   {
     title: "Bathrooms",
     text: "Hot water is supplied by a heat pump.",
-    src: ref.bathroom.src,
-    alt: ref.bathroom.alt,
-    note: ILLUSTRATIVE,
+    src: photos.bathroom.src,
+    alt: photos.bathroom.alt,
   },
   {
     title: "Outdoor living",
     text: "A gazebo and an outdoor shower sit beside the pool.",
-    src: ref.outdoorLounge.src,
-    alt: ref.outdoorLounge.alt,
-    note: ILLUSTRATIVE,
+    src: photos.outdoorLounge.src,
+    alt: photos.outdoorLounge.alt,
   },
   {
     title: "Entrance",
     text: "The name of your villa greets you at the door.",
-    src: "/images/villa-sravana-entrance.jpg",
-    alt: "Villa entrance at dusk with a bronze Villa Sravana nameplate",
-    note: IMPRESSION,
+    src: photos.entrance.src,
+    alt: photos.entrance.alt,
   },
 ];
 

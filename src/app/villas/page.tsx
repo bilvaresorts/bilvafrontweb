@@ -14,7 +14,7 @@ import { PlanSlot, Split, TileGrid } from "@/components/page-blocks";
 import { Reveal } from "@/components/Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { atAGlance, faqGroups, modelVillaRooms, namingSteps, price, resortAmenities } from "@/lib/content";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
@@ -37,7 +37,6 @@ const roomPanels: Panel[] = modelVillaRooms.map((room) => ({
     alt: room.alt,
     position: room.title === "Entrance" ? "object-[50%_40%]" : undefined,
   },
-  note: room.note,
 }));
 
 export default function VillasPage() {
@@ -45,7 +44,7 @@ export default function VillasPage() {
     <>
       <PageHero
         eyebrow="The villas"
-        image={{ ...ref.heroWhiteVilla, note: ILLUSTRATIVE }}
+        image={photos.heroVillas}
         light="Forty private"
         bold="pool villas."
         summary="Two bedrooms and your own pool, in Gokarna."
@@ -61,7 +60,7 @@ export default function VillasPage() {
 
       <Section tone="paper" labelledBy="development-title">
         <Container>
-          <Split image={{ ...ref.intro, note: ILLUSTRATIVE }} reverse>
+          <Split image={photos.intro} reverse>
             <Eyebrow>The development</Eyebrow>
             <Heading id="development-title" light="A private villa." bold="A complete resort." className="mt-4" />
             <p className="mt-7 max-w-md text-base leading-7 text-graphite">
@@ -113,14 +112,14 @@ export default function VillasPage() {
             <PlanSlot
               label="Villa floor plan"
               text="Every room with its dimensions, sent to your phone."
-              image={ref.planLiving}
+              image={photos.planLiving}
               cta="Request floor plan"
               lead={{ ...leadPresets.plans, title: "Get the villa floor plan", submitLabel: "Send me the floor plan" }}
             />
             <PlanSlot
               label="Master plan"
               text="Where each of the 40 villas sits on the site."
-              image={ref.siteAerial}
+              image={photos.siteView}
               cta="View master plan"
               lead={leadPresets.plans}
             />
@@ -185,7 +184,7 @@ export default function VillasPage() {
         bold="Bilva Resorts."
         text="Tell us how to reach you and we will send the details."
         points={["The full cost sheet", "The four-stage payment schedule", "Which villas are available"]}
-        image={{ src: ref.bandBlueDusk.src }}
+        image={{ src: photos.bandVillas.src }}
         source="Villas Page Enquiry Form"
       />
     </>

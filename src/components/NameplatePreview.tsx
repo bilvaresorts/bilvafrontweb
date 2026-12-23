@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useId, useState } from "react";
+import { photos } from "@/lib/images";
 import { nakshatras } from "@/lib/content";
 import { useLead } from "./leads/LeadProvider";
 import { Select } from "./Select";
@@ -84,15 +85,12 @@ export function NameplatePreview() {
         {/* Bilva's own Villa Sravana nameplate image, with the live preview plate set over its lower edge. */}
         <div className="relative aspect-[4/3] overflow-hidden bg-coal">
           <Image
-            src="/images/villa-living.jpg"
-            alt="A bronze Villa Sravana nameplate on the wall beside the villa's glass doors"
+            src={photos.nameplate.src}
+            alt={photos.nameplate.alt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 30vw"
             className="object-cover"
           />
-          <span className="absolute right-3 top-3 bg-ink/65 px-2 py-1 text-[9px] uppercase tracking-eyebrow text-paper/85">
-            Artist&rsquo;s impression
-          </span>
         </div>
         <div className="relative z-10 -mt-12 ml-auto mr-4 w-[82%] border border-paper/20 bg-coal p-2.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] sm:-mt-16">
           <div className="@container flex flex-col items-center justify-center border border-paper/15 px-6 py-7 text-center">

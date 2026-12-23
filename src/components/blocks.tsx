@@ -5,7 +5,9 @@ import type { EnquiryTypeId } from "@/lib/enquiry";
 import { leadPresets, type LeadRequest } from "@/lib/lead-presets";
 import { EnquiryForm, type ExtraField } from "./EnquiryForm";
 import { LeadButton } from "./leads/LeadButton";
-import { IMPRESSION, Photo } from "./Photo";
+import { photos } from "@/lib/images";
+import { HeroPhoto } from "./HeroPhoto";
+import { Photo } from "./Photo";
 import { CountUp, ParallaxLayer, Reveal, Stagger, StaggerItem, StaggerLine } from "./Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, cn } from "./ui";
 import { WhatsAppButton } from "./WhatsApp";
@@ -36,7 +38,7 @@ export function PageHero({
   light?: string;
   bold: string;
   summary: string;
-  image?: { src: string; alt: string; position?: string; note?: string };
+  image?: { src: string; mobile?: string; alt: string; position?: string; note?: string };
   /** A status label above the headline, such as "Under construction". */
   tag?: string;
   facts?: Fact[];
@@ -49,13 +51,11 @@ export function PageHero({
       {image ? (
         <>
           <ParallaxLayer>
-            <Image
+            <HeroPhoto
               src={image.src}
+              mobile={image.mobile}
               alt={image.alt}
-              fill
-              sizes="100vw"
-              quality={90}
-              preload
+              first
               className={cn("hero-media object-cover", image.position ?? "object-center")}
             />
           </ParallaxLayer>
@@ -201,12 +201,11 @@ export function VillaCard({ detailsHref = "/villas" }: { detailsHref?: string | 
   return (
     <Reveal className="group grid bg-paper lg:grid-cols-[1.75fr_1fr]">
       <Photo
-        src="/images/villa-pool.jpg"
-        alt="White two-bedroom villa with glazed living room and bedroom opening onto a private pool"
+        src={photos.villaCard.src}
+        alt={photos.villaCard.alt}
         sizes="(max-width: 1024px) 100vw, 64vw"
         className="aspect-[4/3] h-full w-full lg:aspect-auto lg:min-h-[560px]"
         tag="Two-bedroom pool villa"
-        note={IMPRESSION}
       />
       <div className="flex flex-col p-7 md:p-10">
         <Eyebrow>Gokarna / 2 bed</Eyebrow>

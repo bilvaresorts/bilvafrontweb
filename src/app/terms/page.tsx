@@ -3,7 +3,7 @@ import { PageHero } from "@/components/blocks";
 import { Prose } from "@/components/page-blocks";
 import { ButtonLink, Container, Section } from "@/components/ui";
 import { calculatorDisclaimer } from "@/lib/content";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -17,7 +17,7 @@ export default function TermsPage() {
         eyebrow="Legal"
         light="Terms of"
         bold="use."
-        image={{ ...ref.heroPoolParasols, note: ILLUSTRATIVE }}
+        image={photos.heroTerms}
         compact
         summary="The terms that apply when you use this website."
       />

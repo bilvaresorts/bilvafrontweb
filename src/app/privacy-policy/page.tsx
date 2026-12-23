@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/blocks";
 import { Prose } from "@/components/page-blocks";
 import { ButtonLink, Container, Section } from "@/components/ui";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
         eyebrow="Legal"
         light="Privacy"
         bold="policy."
-        image={{ ...ref.heroGardenWall, note: ILLUSTRATIVE }}
+        image={photos.heroPrivacy}
         compact
         summary="How Bilva Resorts handles the details you share with us through this website."
       />

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { NextStep, PageHero } from "@/components/blocks";
 import { Gallery } from "@/components/Gallery";
 import { Container, Section } from "@/components/ui";
-import { galleryCategories, galleryImages } from "@/lib/gallery";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { galleryImages, gallerySections } from "@/lib/gallery";
+import { photos } from "@/lib/images";
 import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export default function GalleryPage() {
         eyebrow="Gallery"
         light="A first look at"
         bold="Bilva Resorts."
-        image={{ ...ref.heroThatchPool, note: ILLUSTRATIVE }}
+        image={photos.heroGallery}
         summary="The villas, the hotel and the site. Tap any image to see it at full size."
       />
 
@@ -28,7 +28,7 @@ export default function GalleryPage() {
           <h2 id="gallery-grid-title" className="sr-only">
             All images
           </h2>
-          <Gallery images={galleryImages} categories={galleryCategories} />
+          <Gallery images={galleryImages} sections={gallerySections} />
           <p className="mt-8 max-w-3xl text-xs leading-5 text-stone">
             Images marked as artist&rsquo;s impressions show how the villas and hotel are designed to look.
             Images marked as illustrative show the style of living the resort is designed around, and are not
@@ -42,7 +42,7 @@ export default function GalleryPage() {
         light="Seen something"
         bold="you like?"
         text="We will share the price list and arrange a visit, so you can see the site for yourself."
-        image={{ src: ref.bandRooftop.src }}
+        image={{ src: photos.bandGallery.src }}
         primary={{ label: "Unlock price list", lead: leadPresets.price, lock: true }}
         secondary={{ label: "See inside the villa", href: "/villas#rooms" }}
       />

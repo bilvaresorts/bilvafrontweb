@@ -9,7 +9,7 @@ import { RevealCards } from "@/components/RevealCards";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { charges, price, purchaseSteps, reasonsToOwn, rentalProgramme } from "@/lib/content";
 import { formatInr } from "@/lib/format";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
@@ -67,7 +67,7 @@ export default function InvestmentPage() {
     <>
       <PageHero
         eyebrow="Invest"
-        image={{ ...ref.heroResortPool, note: ILLUSTRATIVE }}
+        image={photos.heroInvestment}
         light="Own a villa."
         bold="Understand the numbers."
         summary="What you pay, when you pay it, and what renting could earn. No returns are promised."
@@ -233,7 +233,7 @@ export default function InvestmentPage() {
         text="Send your details and we will share the numbers."
         points={["The current cost sheet", "The payment schedule in rupees", "Rental programme terms"]}
         defaultType="investment"
-        image={{ src: ref.bandVillaDusk.src }}
+        image={{ src: photos.bandInvestment.src }}
         source="Investment Page Enquiry Form"
       />
     </>

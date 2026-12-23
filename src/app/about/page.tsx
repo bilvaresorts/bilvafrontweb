@@ -5,7 +5,7 @@ import { LeadButton } from "@/components/leads/LeadButton";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { themes } from "@/lib/content";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
@@ -46,7 +46,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About"
-        image={{ ...ref.heroWhiteCourtyard, note: ILLUSTRATIVE }}
+        image={photos.heroAbout}
         light="About"
         bold="Bilva Resorts."
         summary="A unique haven blending spirituality with beach lifestyle, in Gokarna on the Karnataka coast."
@@ -63,8 +63,7 @@ export default function AboutPage() {
         <Container>
           <Split
             image={{
-              src: "/images/site-entrance.jpg",
-              alt: "Red-earth approach road cut through the hillside, with a valley beyond",
+              ...photos.approachRoad,
               tag: "The approach to the site",
             }}
           >
@@ -129,7 +128,7 @@ export default function AboutPage() {
         light="Talk to"
         bold="Bilva Resorts."
         text="Tell us what you would like to know and we will come back to you."
-        image={{ src: ref.bandDuskPool.src }}
+        image={{ src: photos.bandAbout.src }}
         primary={{ label: "Enquire now", lead: leadPresets.general }}
         secondary={{ label: "Read common questions", href: "/faq" }}
       />

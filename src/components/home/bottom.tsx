@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { faqs, nearbyPlaces } from "@/lib/content";
 import { galleryHighlights } from "@/lib/gallery";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { site } from "@/lib/site";
 import { EnquirySection, FaqList } from "../blocks";
 import { LocationMap } from "../LocationMap";
@@ -130,7 +130,6 @@ export function GalleryPreview() {
                   alt={image.alt}
                   sizes="(max-width: 768px) 50vw, 33vw"
                   className="aspect-[4/3] w-full"
-                  note={ILLUSTRATIVE}
                   reveal={false}
                 />
               </Link>
@@ -174,7 +173,7 @@ export function FinalEnquiry() {
         "A site visit at a time that suits you",
         "Clear answers on ownership and the rental programme",
       ]}
-      image={{ src: ref.bandDuskLoungers.src }}
+      image={{ src: photos.bandHome.src }}
       source="Home Page Enquiry Form"
     />
   );

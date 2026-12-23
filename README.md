@@ -32,7 +32,7 @@ Other commands: `npm run build` for a production build, `npm run lint` for ESLin
 | `src/lib/lead-presets.ts` | The heading, button text and Source label of each popup |
 | `src/components/leads/` | The popup form, the buttons that open it, and the "on request" teaser cards |
 | `src/lib/gallery.ts` | Gallery images, captions and categories |
-| `src/lib/images.ts` | The reference images and where their files are |
+| `src/lib/images.ts` | The site photographs and where their files are |
 | `src/components/` | Header, footer, form, dropdown, calculator, gallery, map, shared blocks |
 | `src/components/Reveal.tsx` | The motion toolkit: reveals, staggered groups, image unveils, parallax |
 | `src/components/home/` | The Home sections |
@@ -183,19 +183,18 @@ exist, the team sends them to each lead, or the buttons can be changed to open t
 
 ## Images
 
-- **Bilva's own images** live in `public/images`. On the Home page they appear in three
-  places only: the Villas for sale card (`villa-pool.jpg`), the nameplate beside the
-  Nakshatram dropdown (`villa-living.jpg`) and the hotel (`hotel-dusk.jpg`, in the hero
-  and in the "Come and stay" pair).
-- **Reference images** live in `public/images/ref` and are listed in `src/lib/images.ts`.
-  Every one of them comes from balitecture.com and shows Balitecture's villas, not
-  Bilva's. They are used on Bilva Resorts' confirmation that Balitecture gave
-  permission. Keep that permission in writing, with the scope it covers, before the
-  site goes live. Wherever one is shown as a picture it carries the label
-  "Illustrative image"; the darkened backgrounds behind the enquiry bands carry none.
-- To replace a reference image with one of Bilva's own, add the file to `public/images`
-  and change its `src` in `src/lib/images.ts` (or in `src/lib/gallery.ts` for gallery
-  tiles), then remove the "Illustrative image" note for that slot.
+- **Photographs** of Villa Sravana and the site live in folders under `public/images`
+  (`hero`, `villas`, `pool`, `bedrooms`, `living-spaces`, `lifestyle`, `backgrounds`)
+  and are listed in `src/lib/images.ts`, or in `src/lib/gallery.ts` for gallery tiles.
+  `IMAGE-MAPPING.md` gives the original photograph or clip behind each one.
+- **Heroes** have two crops, `hero/desktop` and `hero/mobile`. `src/components/HeroPhoto.tsx`
+  sends each screen only its own.
+- **Renders** are used where nothing has been built yet: the hotel, and the Nakshatra
+  name board. They carry the label "Artist's impression".
+- To replace a picture, add the new file and change its `src` in one of those two files.
+- `public/images/ref` holds the earlier reference images from balitecture.com, and
+  `villa-pool.jpg`, `villa-living.jpg`, `villa-sravana-entrance.jpg` and
+  `site-entrance.jpg` are earlier images of the villa and site. None of them is used now.
 - `public/images/temp-brochure-villa.jpg` is no longer used and can be deleted.
 
 ## Logo
@@ -216,12 +215,9 @@ never on cream, ivory, beige or grey. To change the logo, replace the files in
 
 ## Temporary content
 
-- No image slot is empty. Four still wait for Bilva's own material and show a reference
-  photograph until it arrives: the bathroom render, the 360-degree tour, the villa floor
-  plan and the site layout. The last two are blurred, tagged "On request" and open the
-  popup form; they are photographs on purpose, because another developer's drawing must
-  never be shown as Bilva's plan. Swap each one in `src/lib/images.ts` (`bathroom`,
-  `tourLiving`, `planLiving`, `siteAerial`).
+- No image slot is empty. The villa floor plan and the site layout still wait for Bilva's
+  own drawings. Until then each shows a blurred photograph, tagged "On request", that
+  opens the popup form. Swap them in `src/lib/images.ts` (`planLiving`, `siteView`).
 - The price is `price` in `src/lib/content.ts`: ₹1.5 Cr since 8 December 2026. The
   booking amount there is still the figure from the earlier cost sheet and needs
   confirming for the new price. It is only the starting value of one calculator field.

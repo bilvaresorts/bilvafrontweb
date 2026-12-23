@@ -4,7 +4,7 @@ import { RuleList, Split } from "@/components/page-blocks";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { bookingNotes, bookingSteps, price, stayFeatures } from "@/lib/content";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Rent a Villa in Gokarna: Booking",
@@ -27,7 +27,7 @@ export default function BookingPage() {
         tag="Opening soon"
         light="Rent a villa"
         bold="in Gokarna."
-        image={{ ...ref.heroPoolLifestyle, note: ILLUSTRATIVE }}
+        image={photos.heroBooking}
         summary="A two-bedroom villa with its own pool. Stays are not open yet: send your dates and we will contact you when they are."
       >
         <ButtonLink href="#enquire" variant="solid-light">
@@ -40,7 +40,7 @@ export default function BookingPage() {
 
       <Section tone="paper" labelledBy="stay-title">
         <Container>
-          <Split image={{ ...ref.poolDeck, note: ILLUSTRATIVE }}>
+          <Split image={photos.poolDaybed}>
             <Eyebrow>The stay</Eyebrow>
             <Heading id="stay-title" light="A whole villa," bold="to yourselves." className="mt-4" />
             <p className="mt-7 max-w-md text-base leading-7 text-graphite">
@@ -118,7 +118,7 @@ export default function BookingPage() {
         text="Send your dates and the number of guests. We will contact you when stays open, with availability and the rate."
         points={["No payment is taken now", "Your dates go on our list", "We contact you when stays open"]}
         defaultType="booking"
-        image={{ src: ref.bandTerraceDusk.src }}
+        image={{ src: photos.bandBooking.src }}
         source="Villa Stay Booking Request"
         submitLabel="Send booking request"
         extras={[

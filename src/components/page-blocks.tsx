@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { ILLUSTRATIVE } from "@/lib/images";
 import type { LeadRequest } from "@/lib/lead-presets";
 import { pad } from "./blocks";
 import { LeadButton } from "./leads/LeadButton";
@@ -74,9 +73,8 @@ export function TileGrid({
 
 /**
  * A drawing that Bilva Resorts sends on request, with the button that asks for
- * it. The picture behind is a reference photograph, blurred and marked as
- * illustrative. It is a photograph on purpose: another developer's plan is
- * never shown as Bilva's, and nothing here suggests the drawing is in the page.
+ * it. The picture behind is a blurred photograph of the villa or the site, on
+ * purpose: nothing here suggests the drawing itself is in the page.
  */
 export function PlanSlot({
   label,
@@ -95,7 +93,7 @@ export function PlanSlot({
   return (
     <Reveal>
       <div className="relative aspect-[5/4] w-full overflow-hidden bg-ink md:aspect-[4/3]">
-        <PhotoPreview src={image.src} note={ILLUSTRATIVE} sizes="(max-width: 768px) 100vw, 50vw">
+        <PhotoPreview src={image.src} sizes="(max-width: 768px) 100vw, 50vw">
           <span className="hidden h-12 w-12 items-center justify-center rounded-full border border-paper/45 sm:flex">
             <LockIcon className="h-4 w-4" />
           </span>

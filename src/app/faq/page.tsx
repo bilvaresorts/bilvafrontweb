@@ -4,7 +4,7 @@ import { LeadButton } from "@/components/leads/LeadButton";
 import { Reveal } from "@/components/Reveal";
 import { Container, Section } from "@/components/ui";
 import { faqGroups } from "@/lib/content";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { leadPresets } from "@/lib/lead-presets";
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default function FaqPage() {
         eyebrow="Help"
         light="Common"
         bold="questions."
-        image={{ ...ref.heroPoolLane, note: ILLUSTRATIVE }}
+        image={photos.heroFaq}
         summary="Straight answers. If yours is not here, ask us."
       >
         <LeadButton lead={leadPresets.question} variant="solid-light">
@@ -66,7 +66,7 @@ export default function FaqPage() {
         light="Still have"
         bold="a question?"
         text="Write to us and a member of our team will answer."
-        image={{ src: ref.bandPoolStone.src }}
+        image={{ src: photos.bandFaq.src }}
         primary={{ label: "Ask a question", lead: leadPresets.question }}
         secondary={{ label: "See the villas", href: "/villas" }}
       />

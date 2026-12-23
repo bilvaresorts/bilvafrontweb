@@ -5,7 +5,7 @@ import { Split } from "@/components/page-blocks";
 import { Reveal } from "@/components/Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, Section } from "@/components/ui";
 import { galleryImages } from "@/lib/gallery";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Bilva Resorts Hotel, Gokarna: Opening Soon",
@@ -22,7 +22,7 @@ export default function HotelPage() {
         eyebrow="The hotel"
         light="The hotel at"
         bold="Bilva Resorts."
-        image={{ ...ref.heroGreyVilla, note: ILLUSTRATIVE }}
+        image={photos.heroHotel}
         summary="A hotel is being built inside the resort. Reservations are not open yet."
         tag="Under construction"
       >
@@ -105,7 +105,7 @@ export default function HotelPage() {
         text="Leave your details and we will contact you when the hotel opens for reservations."
         points={["No booking or payment is taken now", "We contact you when reservations open", "Tell us when you hope to travel"]}
         defaultType="hotel"
-        image={{ src: ref.bandNightCourtyard.src }}
+        image={{ src: photos.bandHotel.src }}
         source="Hotel Interest Form"
         submitLabel="Register interest"
         extras={[

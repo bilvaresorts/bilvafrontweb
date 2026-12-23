@@ -1,12 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos, type SiteImage } from "@/lib/images";
+import { HeroPhoto } from "../HeroPhoto";
 import { IMPRESSION } from "../Photo";
 import { ParallaxLayer } from "../Reveal";
 import { Container, Eyebrow, cn } from "../ui";
+
+type Highlight = {
+  number: string;
+  title: string;
+  line: string;
+  href: string;
+  image: SiteImage & { position: string };
+  note?: string;
+};
 
 const step = (index: number) => ({ "--i": index }) as CSSProperties;
 
@@ -17,14 +26,13 @@ const step = (index: number) => ({ "--i": index }) as CSSProperties;
  * the photograph to that offer, so the hero works as an overview of the resort.
  * On touch screens the photograph stays on the first offer.
  */
-const highlights = [
+const highlights: Highlight[] = [
   {
     number: "01",
     title: "Villas",
     line: "Buy a villa",
     href: "/villas",
-    image: { src: ref.heroHome.src, alt: ref.heroHome.alt, position: "object-center" },
-    note: ILLUSTRATIVE,
+    image: { ...photos.heroHome, position: "object-center" },
   },
   {
     number: "02",
@@ -43,8 +51,7 @@ const highlights = [
     title: "Booking",
     line: "Rent a villa",
     href: "/booking",
-    image: { src: ref.heroPoolLifestyle.src, alt: ref.heroPoolLifestyle.alt, position: "object-center" },
-    note: ILLUSTRATIVE,
+    image: { ...photos.bookingPanel, position: "object-center" },
   },
 ];
 
@@ -61,15 +68,15 @@ export function Hero() {
         {/* The first photograph is always there; the other two fade in over it. */}
         <div className="hero-media absolute inset-0">
           {highlights.map((item, index) => (
-            <Image
+            <HeroPhoto
               key={item.title}
               src={item.image.src}
+              mobile={item.image.mobile}
               alt={index === 0 ? item.image.alt : ""}
-              aria-hidden={index === 0 ? undefined : true}
-              fill
-              sizes="100vw"
-              quality={90}
-              preload={index === 0}
+              hidden={index !== 0}
+              first={index === 0}
+              sizes={index === 0 ? "max(100vw, 160vh)" : "100vw"}
+              mobileSizes="max(100vw, 72vh)"
               className={cn(
                 "object-cover transition-opacity duration-[900ms] ease-out-soft",
                 item.image.position,
@@ -98,9 +105,11 @@ export function Hero() {
             Your holiday home. Your income opportunity.
           </span>
         </h1>
-        <p className="mt-8 text-[9px] uppercase tracking-eyebrow text-paper/70 md:absolute md:bottom-5 md:right-10 md:mt-0">
-          {highlights[active].note}
-        </p>
+        {highlights[active].note ? (
+          <p className="mt-8 text-[9px] uppercase tracking-eyebrow text-paper/70 md:absolute md:bottom-5 md:right-10 md:mt-0">
+            {highlights[active].note}
+          </p>
+        ) : null}
       </Container>
 
       <nav

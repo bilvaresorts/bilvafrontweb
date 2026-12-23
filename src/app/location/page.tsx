@@ -5,7 +5,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { RevealCards } from "@/components/RevealCards";
 import { ButtonLink, Container, Section, buttonClass, cn } from "@/components/ui";
 import { connectivity, distanceNote, locationHighlights, routeFromHighway, themes } from "@/lib/content";
-import { ILLUSTRATIVE, ref } from "@/lib/images";
+import { photos } from "@/lib/images";
 import { leadPresets } from "@/lib/lead-presets";
 import { mapsUrl, site } from "@/lib/site";
 
@@ -58,7 +58,7 @@ export default function LocationPage() {
         eyebrow="Location highlights"
         light="Between two rivers"
         bold="and the Arabian Sea."
-        image={{ ...ref.heroTimberPool, note: ILLUSTRATIVE }}
+        image={photos.heroLocation}
         summary={`${address.line1}, ${address.line2}, ${address.region} ${address.postalCode}. Inland, north of Gokarna town, about 10 km from National Highway 66.`}
       >
         <ButtonLink href="#map" variant="solid-light">
@@ -134,7 +134,7 @@ export default function LocationPage() {
         light="Come and see"
         bold="the location."
         text="Tell us when you would like to visit and we will confirm a time and send directions."
-        image={{ src: ref.bandPoolPlants.src }}
+        image={{ src: photos.bandLocation.src }}
         primary={{ label: "Request a site visit", lead: leadPresets.visit }}
         secondary={{ label: "See the villas", href: "/villas" }}
       />
