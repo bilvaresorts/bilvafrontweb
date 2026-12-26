@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ownershipTagline } from "@/lib/content";
 import { footerNav, site } from "@/lib/site";
+import { PhoneNumbers } from "./Phone";
 import { Container } from "./ui";
 
 function Column({ title, links }: { title: string; links: { label: string; href: string }[] }) {
@@ -29,7 +30,8 @@ export function Footer() {
     { label: "YouTube", href: social.youtube },
   ].filter((item) => item.href);
   return (
-    <footer className="bg-ink text-paper">
+    // The extra space at the bottom keeps the last lines clear of MobileContactBar.
+    <footer className="bg-ink pb-16 text-paper md:pb-0">
       <Container className="py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -55,22 +57,14 @@ export function Footer() {
               <br />
               {address.country}
             </address>
-            {contact.phone || contact.salesEmail ? (
+            <PhoneNumbers onDark className="mt-6" />
+            {contact.salesEmail ? (
               <ul className="mt-4 space-y-1 text-sm text-paper/80">
-                {contact.phone ? (
-                  <li>
-                    <a href={`tel:${contact.phone.replace(/\s+/g, "")}`} className="hover:text-paper">
-                      {contact.phone}
-                    </a>
-                  </li>
-                ) : null}
-                {contact.salesEmail ? (
-                  <li>
-                    <a href={`mailto:${contact.salesEmail}`} className="hover:text-paper">
-                      {contact.salesEmail}
-                    </a>
-                  </li>
-                ) : null}
+                <li>
+                  <a href={`mailto:${contact.salesEmail}`} className="hover:text-paper">
+                    {contact.salesEmail}
+                  </a>
+                </li>
               </ul>
             ) : null}
             {socials.length ? (

@@ -145,6 +145,7 @@ The **Source** column tells you what the visitor clicked:
 | --- | --- |
 | Auto Entry Popup | The form that opens by itself 3.5 seconds after someone arrives |
 | Header Enquire Button | "Enquire now" in the header and the phone menu |
+| Mobile Bar Enquire Button | "Enquire now" in the bar fixed to the bottom of the screen on phones |
 | Price Unlock CTA | "Unlock price list" and "Unlock cost sheet" buttons |
 | Floor Plan / Master Plan Curiosity | "Request floor plan" and "View master plan" on the Villas page |
 | Master Plan & Brochure Request | "View master plan" on the Home page |

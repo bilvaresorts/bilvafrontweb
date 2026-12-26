@@ -128,8 +128,7 @@ is added. Never add a review that is not real, or without the reviewer's permiss
 
 Each of these turns on by filling in a value, with no code change:
 
-- **WhatsApp buttons** appear once `contact.whatsapp` is set in `src/lib/site.ts`.
-- **Phone, email and social links** appear once set in `src/lib/site.ts`.
+- **Email and social links** appear once set in `src/lib/site.ts`.
 - **RERA number** appears in the footer once `reraNumber` is set.
 - **Villa availability** is behind a `features` flag.
 - **Search engines** are blocked until `launched` is set to `true`.

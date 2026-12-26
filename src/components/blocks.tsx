@@ -10,6 +10,7 @@ import { HeroPhoto } from "./HeroPhoto";
 import { Photo } from "./Photo";
 import { CountUp, ParallaxLayer, Reveal, Stagger, StaggerItem, StaggerLine } from "./Reveal";
 import { ArrowLink, ButtonLink, Container, Eyebrow, Heading, cn } from "./ui";
+import { PhoneNumbers } from "./Phone";
 import { WhatsAppButton } from "./WhatsApp";
 
 /** Sets the order in which hero lines rise into place. */
@@ -500,7 +501,8 @@ export function EnquirySection({
                 ))}
               </Stagger>
             ) : null}
-            <WhatsAppButton message={whatsappMessage} className="mt-8" />
+            <PhoneNumbers onDark className="mt-8" />
+            <WhatsAppButton message={whatsappMessage} className="mt-3" />
           </Reveal>
           <Reveal delay={0.15} from="right" className="bg-white p-6 text-ink md:p-10">
             <EnquiryForm

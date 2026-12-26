@@ -3,6 +3,7 @@ import { DM_Sans } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LeadProvider } from "@/components/leads/LeadProvider";
+import { MobileContactBar } from "@/components/MobileContactBar";
 import { MotionProvider } from "@/components/Reveal";
 import { WhatsAppFloat } from "@/components/WhatsApp";
 import { site } from "@/lib/site";
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </main>
             <Footer />
             <WhatsAppFloat />
+            <MobileContactBar />
           </LeadProvider>
         </MotionProvider>
       </body>

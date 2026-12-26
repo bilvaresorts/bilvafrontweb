@@ -101,6 +101,13 @@ export const leadPresets = {
     subtitle: "Leave your details and our team will call you back with the price list.",
     submitLabel: "Request a call back",
   },
+  mobileBar: {
+    source: "Mobile Bar Enquire Button",
+    eyebrow: LEAD_BADGE,
+    title: "Talk to Bilva Resorts",
+    subtitle: "Leave your details and our team will call you back with the price list.",
+    submitLabel: "Request a call back",
+  },
   question: {
     source: "FAQ Question",
     eyebrow: "Ask us",

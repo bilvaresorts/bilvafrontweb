@@ -62,7 +62,8 @@ export function Hero() {
     <section
       aria-labelledby="hero-title"
       data-hero
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink text-paper"
+      // On phones it stops above MobileContactBar (4rem), so the last link is not covered.
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-ink text-paper md:min-h-[100svh]"
     >
       <ParallaxLayer strength={6}>
         {/* The first photograph is always there; the other two fade in over it. */}

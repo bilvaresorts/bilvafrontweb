@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/blocks";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { PhoneNumbers } from "@/components/Phone";
 import { Reveal } from "@/components/Reveal";
 import { Container, Eyebrow, Section } from "@/components/ui";
 import { WhatsAppButton } from "@/components/WhatsApp";
@@ -40,13 +41,7 @@ export default function ContactPage() {
                 <br />
                 {address.country}
               </address>
-              {contact.phone ? (
-                <p className="mt-5 text-base">
-                  <a href={`tel:${contact.phone.replace(/\s+/g, "")}`} className="font-semibold underline-offset-4 hover:underline">
-                    {contact.phone}
-                  </a>
-                </p>
-              ) : null}
+              <PhoneNumbers className="mt-7" />
               {contact.salesEmail ? (
                 <p className="mt-1 text-base">
                   <a href={`mailto:${contact.salesEmail}`} className="font-semibold underline-offset-4 hover:underline">
@@ -56,7 +51,7 @@ export default function ContactPage() {
               ) : null}
               <WhatsAppButton
                 message="Hello, I would like to know more about the villas at Bilva Resorts."
-                className="mt-7"
+                className="mt-3"
               />
             </div>
             <Reveal from="right" delay={0.1} className="bg-white p-6 md:p-10">

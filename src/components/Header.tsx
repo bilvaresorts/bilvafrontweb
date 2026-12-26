@@ -5,9 +5,9 @@ import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { leadPresets } from "@/lib/lead-presets";
-import { nav } from "@/lib/site";
+import { nav, site, telHref } from "@/lib/site";
 import { useLead } from "./leads/LeadProvider";
-import { buttonClass, cn } from "./ui";
+import { PhoneIcon, buttonClass, cn } from "./ui";
 
 function subscribeToScroll(onChange: () => void) {
   window.addEventListener("scroll", onChange, { passive: true });
@@ -52,6 +52,7 @@ function PendingLine() {
 
 export function Header() {
   const pathname = usePathname();
+  const [phone] = site.contact.phones;
   const { openLead } = useLead();
   const scrolled = useSyncExternalStore(subscribeToScroll, pastHero, () => false);
   /** True once the page has moved at all. Inside a hero this only frosts the header. */
@@ -270,6 +271,16 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
+            {/* Only where the seven links leave room for it. */}
+            {phone ? (
+              <a
+                href={telHref(phone)}
+                className="mr-2 hidden items-center gap-2 whitespace-nowrap text-sm font-bold text-paper hover:text-white xl:inline-flex"
+              >
+                <PhoneIcon />
+                {phone}
+              </a>
+            ) : null}
             {/* Written out in full, so the smaller phone size is not overridden by the shared button style. */}
             <button
               type="button"

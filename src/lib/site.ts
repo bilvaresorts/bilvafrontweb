@@ -25,10 +25,11 @@ export const site = {
     country: "India",
   },
 
-  /** Awaiting: PRD section 28, item 10. */
+  /** Email addresses still awaited: PRD section 28, item 10. */
   contact: {
-    phone: "",
-    whatsapp: "", // digits only, with country code, e.g. 9198XXXXXXXX
+    /** The first number is the one the phone bar's Call button and the header use. */
+    phones: ["+91 77805 17737", "+91 70950 17737"],
+    whatsapp: "917780517737", // digits only, with country code, e.g. 9198XXXXXXXX
     salesEmail: "",
     hotelEmail: "",
   },
@@ -100,6 +101,10 @@ export const mapsUrl = "https://maps.app.goo.gl/85XH6uJ6dTRD27FG6";
 
 /** Coordinates of the same pin, taken from the Google Maps embed Bilva supplied. */
 export const geo = { latitude: 14.587415, longitude: 74.328712 };
+
+export function telHref(phone: string): string {
+  return `tel:${phone.replace(/\s+/g, "")}`;
+}
 
 export function whatsappHref(message: string): string | null {
   if (!site.contact.whatsapp) return null;
