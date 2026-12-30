@@ -40,6 +40,12 @@ export default function PrivacyPolicyPage() {
               <li>The page of the website the enquiry was sent from.</li>
             </ul>
 
+            <p>
+              When you write a review we collect your name, your star rating and your review, and show them to
+              everyone on this website with the date. To limit spam, we also keep a scrambled form of your internet
+              address for up to one hour.
+            </p>
+
             <h2>Why we collect it</h2>
             <p>
               We use these details only to answer your enquiry: to send you the price list, arrange a site visit,
@@ -50,8 +56,8 @@ export default function PrivacyPolicyPage() {
             <h2>Who sees it</h2>
             <p>
               Your details are seen by the Bilva Resorts team that handles enquiries. We do not sell your details
-              or share them for other companies&rsquo; marketing. Enquiries are kept in a Google Sheets
-              spreadsheet in Bilva Resorts&rsquo; own Google account, so Google processes the data on our behalf,
+              or share them for other companies&rsquo; marketing. Enquiries and reviews are kept in Google Sheets
+              spreadsheets in Bilva Resorts&rsquo; own Google account, so Google processes the data on our behalf,
               as does the service that hosts this website.
             </p>
 

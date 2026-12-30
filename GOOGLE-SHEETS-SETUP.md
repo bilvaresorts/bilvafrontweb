@@ -154,7 +154,6 @@ The **Source** column tells you what the visitor clicked:
 | ROI Calculator Estimate | "Send me this estimate" in the calculator. The message holds their figures |
 | Villa Naming Request | "Personalise your villa". The message holds the chosen name |
 | FAQ Question | "Ask a question" on the FAQ page |
-| Guest Review | The review buttons on the Testimonials page |
 | General Enquiry | "Enquire now" buttons on the About page |
 | Home Page Enquiry Form | The full form on the Home page |
 | Villas Page Enquiry Form | The full form on the Villas page |

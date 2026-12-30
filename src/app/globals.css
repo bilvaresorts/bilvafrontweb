@@ -15,6 +15,7 @@
   --color-graphite: #373737;
   --color-coal: #1a1a1a;
   --color-whatsapp: #25d366;
+  --color-gold: #c8962c;
   --color-danger: #b42318;
   --color-danger-soft: #ff9d94;
 
@@ -257,6 +258,17 @@ details > summary::-webkit-details-marker {
 
 .lead-panel {
   animation: lead-panel-in 0.5s var(--ease-out-soft);
+}
+
+/* The review form is a browser dialog, which draws its own backdrop. The page behind it stays still. */
+.review-dialog::backdrop {
+  background: rgb(13 13 13 / 0.7);
+  backdrop-filter: blur(4px);
+}
+
+html:has(.review-dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 @media (min-width: 768px) {

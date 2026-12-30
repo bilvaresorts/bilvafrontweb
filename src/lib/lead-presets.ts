@@ -117,13 +117,4 @@ export const leadPresets = {
     messageLabel: "Your question",
     promise: "We will come back to you with an answer.",
   },
-  review: {
-    source: "Guest Review",
-    eyebrow: "Reviews",
-    title: "Share your review",
-    subtitle: "Tell us about your visit. We will speak to you before anything is published.",
-    submitLabel: "Send my review",
-    messageLabel: "Your review",
-    promise: "Thank you for taking the time. We will be in touch.",
-  },
 } satisfies Record<string, LeadRequest>;

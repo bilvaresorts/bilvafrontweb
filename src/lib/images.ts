@@ -55,8 +55,8 @@ export const photos = {
     alt: "Open garden pavilion with a Buddha mural, wooden seating and a lawn",
   },
   heroTestimonials: {
-    ...hero("testimonials-hero"),
-    alt: "Living room in daylight, with leather sofas and pottery in arched wall niches",
+    ...hero("bilva-resort-hero"),
+    alt: "White single-storey villa with warmly lit glass doors, beside its private pool at dusk",
   },
   heroContact: {
     ...hero("contact-hero"),

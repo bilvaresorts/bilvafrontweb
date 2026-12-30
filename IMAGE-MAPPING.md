@@ -57,7 +57,7 @@ Which original is used in each part of the site. "Clip" means a still frame from
 | About closing band | Clip C7469 at 2 s | Quiet and dark. | wide band 1440x376 to 1123; phone upright | `backgrounds/pavilion-lawn-night.webp` |
 | Gallery hero | final folder: 6.23.04 | Your final choice. | about 1.7:1, 1440x842; phone 390x790 | `hero/desktop/gallery-hero-desktop.webp` |
 | Gallery closing band | Clip C7425 at 2 s | Quiet and dark. | wide band 1440x376 to 1123; phone upright | `backgrounds/daybed-garden-night.webp` |
-| Testimonials hero | DSC_0437 | Homely and calm. | about 1.7:1, 1440x842; phone 390x790 | `hero/desktop/testimonials-hero-desktop.webp` |
+| Testimonials hero | final folder: 6.22.16 | Your choice. Same picture as the Home hero. | about 1.7:1, 1440x842; phone 390x790 | `hero/desktop/bilva-resort-hero-desktop.webp` |
 | Testimonials closing band | DSC_0425 | Pool terrace at night. | wide band 1440x376 to 1123; phone upright | `backgrounds/pool-terrace-night.webp` |
 | FAQ hero | Clip C7496 at 1.5 s | Simple interior with room for text. | about 1.7:1, 1440x842; phone 390x790 | `hero/desktop/faq-hero-desktop.webp` |
 | FAQ closing band | Clip C7503 at 2 s | Quiet and dark. | wide band 1440x376 to 1123; phone upright | `backgrounds/kitchen-candle.webp` |

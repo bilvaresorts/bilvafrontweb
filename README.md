@@ -40,6 +40,10 @@ Other commands: `npm run build` for a production build, `npm run lint` for ESLin
 | `src/components/RevealCards.tsx` | Short points as cards, one open at a time |
 | `src/app/*/page.tsx` | One file per page |
 | `google-apps-script/Code.gs` | The script that runs in Google Sheets and adds the rows |
+| `src/components/reviews/` | The review summary, cards and form on the Testimonials page |
+| `src/app/api/reviews/route.ts` | Passes reviews between the browser and the Google script |
+| `google-apps-script/Reviews.gs` | The script that saves and reads reviews, in its own sheet |
+| `scripts/test-reviews.mjs` | Checks `Reviews.gs` without Google |
 | `scripts/make-icon.mjs` | Makes the browser tab icon from the logo (see Logo) |
 
 ## Structure
@@ -116,13 +120,15 @@ rounded. They live in `src/lib/content.ts` (`locationHighlights`, `connectivity`
 `nearbyPlaces`). On the illustrated map, the black road from the highway to the resort
 follows OpenStreetMap's route; the thinner roads follow the sketch Bilva Resorts supplied.
 
-## Testimonials
+## Reviews
 
-The Testimonials page reads from `src/lib/testimonials.ts`. The list is empty until
-Bilva Resorts supplies genuine reviews; add one entry per review and the page shows it.
-While the list is empty and `launched` is `false`, the page shows three placeholder
-cards so the layout can be reviewed. They disappear on launch or when the first review
-is added. Never add a review that is not real, or without the reviewer's permission.
+Visitors write reviews on the Testimonials page. They are kept in their own Google Sheet
+and shown on the page with the average and the count per star. `REVIEWS-SETUP.md` has the
+steps to connect the sheet, hold reviews for approval and take one down.
+
+- The page needs `REVIEWS_SCRIPT_URL` and `REVIEWS_SECRET` (see `.env.example`). Both are
+  read by the server only.
+- Never add a review that is not real, and do not call these reviews verified.
 
 ## Things that are deliberately switched off
 
